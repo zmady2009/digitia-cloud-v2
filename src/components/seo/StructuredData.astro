@@ -1,0 +1,140 @@
+---
+// StructuredData — JSON-LD injection for SEO
+export interface Props {
+  type: 'Organization' | 'WebSite' | 'Article' | 'FAQ' | 'Course' | 'Breadcrumb' | 'Service';
+  data?: Record<string, any>;
+  lang?: string;
+}
+
+const { type, data = {}, lang = 'fr' } = Astro.props;
+
+function buildJsonLd() {
+  const baseOrg = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Digitia Solutions',
+    url: 'https://digitia.cloud',
+    logo: 'https://digitia.cloud/favicon.svg',
+    description: lang === 'fr'
+      ? 'Services IA, automatisation n8n et formations pour les professionnels et entreprises en Afrique francophone.'
+      : 'AI services, n8n automation and training for professionals and businesses in francophone Africa.',
+    founder: {
+      '@type': 'Person',
+      name: 'Madi ZONGO',
+      jobTitle: lang === 'fr' ? 'Fondateur & Consultant QHSE-IA' : 'Founder & QHSE-AI Consultant',
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'BF',
+    },
+    sameAs: [
+      'https://openacademie.com',
+    ],
+  };
+
+  switch (type) {
+    case 'Organization':
+      return baseOrg;
+
+    case 'WebSite':
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'Digitia Solutions',
+        url: 'https://digitia.cloud',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: 'https://digitia.cloud/search?q={search_term_string}',
+          'query-input': 'required name=search_term_string',
+        },
+      };
+
+    case 'Article':
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: data.title,
+        description: data.description,
+        author: {
+          '@type': 'Person',
+          name: data.author || 'Madi ZONGO',
+        },
+        datePublished: data.date,
+        publisher: {
+          '@type': 'Organization',
+          name: 'Digitia Solutions',
+          logo: { '@type': 'ImageObject', url: 'https://digitia.cloud/favicon.svg' },
+        },
+      };
+
+    case 'FAQ':
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: (data.questions || []).map((q: any) => ({
+          '@type': 'Question',
+          name: q.q,
+          acceptedAnswer: { '@type': 'Answer', text: q.r },
+        })),
+      };
+
+    case 'Course':
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        name: data.title || (lang === 'fr' ? 'Cursus IA Complet' : 'Complete AI Curriculum'),
+        description: data.description,
+        provider: {
+          '@type': 'Organization',
+          name: 'Digitia Solutions',
+          sameAs: 'https://digitia.cloud',
+        },
+        educationalLevel: data.level || 'beginner',
+        timeRequired: data.duration || 'PT72H',
+        ...(data.price && { offers: { '@type': 'Offer', price: data.price, priceCurrency: 'XOF' } }),
+      };
+
+    case 'Breadcrumb':
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: (data.items || []).map((item: any, i: number) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: item.name,
+          item: item.url,
+        })),
+      };
+
+    case 'Service':
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: data.title,
+        description: data.description,
+        provider: {
+          '@type': 'Organization',
+          name: 'Digitia Solutions',
+        },
+        areaServed: {
+          '@type': 'Country',
+          name: 'BF',
+        },
+        ...(data.price && {
+          offers: {
+            '@type': 'Offer',
+            price: data.price,
+            priceCurrency: 'XOF',
+          },
+        }),
+      };
+
+    default:
+      return baseOrg;
+  }
+}
+
+const jsonLd = buildJsonLd();
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd, null, 2)}></script>

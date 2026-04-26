@@ -1,0 +1,11 @@
+---
+// Plausible Analytics — privacy-first, no cookies
+export interface Props {
+  domain?: string;
+}
+
+const { domain = 'digitia.cloud' } = Astro.props;
+const plausibleUrl = 'https://plausible.io'; // Cloud — change to self-hosted URL if needed
+---
+
+<script defer data-domain={domain} src={`${plausibleUrl}/js/script.js`}></script>

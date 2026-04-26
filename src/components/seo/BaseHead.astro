@@ -1,18 +1,29 @@
 ---
+import StructuredData from './StructuredData.astro';
+
 export interface Props {
   title?: string;
   description?: string;
   lang?: string;
+  canonicalUrl?: string;
+  ogType?: string;
+  structuredData?: 'organization' | 'website' | 'article' | 'faq' | 'course' | 'service';
+  sdData?: Record<string, any>;
 }
 
 const {
   title = 'Digitia Solutions — IA & Automatisation',
   description = 'Services IA, automatisation n8n et formations pour les professionnels africains.',
   lang = 'fr',
+  canonicalUrl,
+  ogType = 'website',
+  structuredData = 'organization',
+  sdData = {},
 } = Astro.props;
 
 const siteUrl = 'https://digitia.cloud';
 const ogImage = `${siteUrl}/images/og-default.jpg`;
+const currentUrl = canonicalUrl || siteUrl;
 ---
 
 <meta charset="UTF-8" />
@@ -22,12 +33,19 @@ const ogImage = `${siteUrl}/images/og-default.jpg`;
 <title>{title}</title>
 <meta name="description" content={description} />
 
+<!-- Canonical + hreflang -->
+<link rel="canonical" href={currentUrl} />
+{lang === 'fr' && <link rel="alternate" hreflang="en" href={currentUrl.replace('/fr/', '/en/')} />}
+{lang === 'en' && <link rel="alternate" hreflang="fr" href={currentUrl.replace('/en/', '/fr/')} />}
+<link rel="alternate" hreflang={lang} href={currentUrl} />
+<link rel="alternate" hreflang="x-default" href={currentUrl.replace(`/${lang}/`, '/fr/')} />
+
 <!-- Open Graph -->
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:url" content={siteUrl} />
-<meta property="og:type" content="website" />
+<meta property="og:url" content={currentUrl} />
+<meta property="og:type" content={ogType} />
 <meta property="og:site_name" content="Digitia Solutions" />
 <meta property="og:locale" content={lang === 'fr' ? 'fr_BF' : 'en_US'} />
 
@@ -37,10 +55,12 @@ const ogImage = `${siteUrl}/images/og-default.jpg`;
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
 
+<!-- Structured Data -->
+<StructuredData type={structuredData} data={sdData} lang={lang} />
+
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-<!-- Performance -->
 <meta name="generator" content={Astro.generator} />

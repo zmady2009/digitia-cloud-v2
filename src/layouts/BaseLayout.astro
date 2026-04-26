@@ -1,5 +1,7 @@
 ---
 import BaseHead from '../components/seo/BaseHead.astro';
+import PlausibleAnalytics from '../components/seo/PlausibleAnalytics.astro';
+import AnythingLLMWidget from '../components/seo/AnythingLLMWidget.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 
@@ -20,6 +22,7 @@ const {
 <html lang={lang}>
   <head>
     <BaseHead title={title} description={description} lang={lang} />
+    <PlausibleAnalytics />
   </head>
   <body class="bg-[var(--color-deep-blue)] text-[var(--color-text-secondary)] font-sans antialiased">
     <Header lang={lang} />
@@ -27,5 +30,6 @@ const {
       <slot />
     </main>
     <Footer lang={lang} />
+    <AnythingLLMWidget />
   </body>
 </html>
