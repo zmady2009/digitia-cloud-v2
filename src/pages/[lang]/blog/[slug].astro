@@ -1,0 +1,40 @@
+---
+import BlogPostLayout from '../../../layouts/BlogPostLayout.astro';
+
+export function getStaticPaths() {
+  const postModules = import.meta.glob('/src/content/pages/fr/blog/*.mdx', { eager: true });
+  return Object.keys(postModules).map((filePath: string) => {
+    const slug = filePath.split('/').pop()?.replace('.mdx', '');
+    return { params: { lang: 'fr', slug: slug || '' } };
+  });
+}
+
+const { lang, slug } = Astro.params;
+
+const postModules = import.meta.glob('/src/content/pages/fr/blog/*.mdx', { eager: true }) as Record<string, any>;
+const postPath = `/src/content/pages/fr/blog/${slug}.mdx`;
+const post = postModules[postPath];
+
+if (!post || !post.frontmatter) {
+  return new Response(null, { status: 404 });
+}
+
+const { title, description, date, author, category } = post.frontmatter;
+const Content = post.default;
+
+const rawText = post.rawContent?.() || '';
+const words = rawText.split(/\s+/).filter(Boolean).length;
+const readingTime = `${Math.max(1, Math.ceil(words / 200))} min de lecture`;
+---
+
+<BlogPostLayout
+  title={title}
+  description={description}
+  date={date}
+  author={author || 'Madi ZONGO'}
+  category={category}
+  lang={lang}
+  readingTime={readingTime}
+>
+  <Content />
+</BlogPostLayout>

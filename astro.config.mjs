@@ -2,12 +2,16 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
+import mdx from '@astrojs/mdx';
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://digitia.cloud',
+
   vite: {
     plugins: [tailwindcss()]
   },
+
   i18n: {
     defaultLocale: 'fr',
     locales: ['fr', 'en'],
@@ -15,4 +19,6 @@ export default defineConfig({
       prefixDefaultLocale: true,
     },
   },
+
+  integrations: [mdx()],
 });

@@ -1,0 +1,74 @@
+---
+// Blog index — lists all articles for the given language
+import PageLayout from '../../../layouts/PageLayout.astro';
+import Card from '../../../components/ui/Card.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'fr' } },
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params;
+const isFr = lang === 'fr';
+
+// Load all MDX articles
+const allPosts = Object.values(import.meta.glob('../../content/pages/fr/blog/*.mdx', { eager: true })) as any[];
+
+const posts = allPosts
+  .filter(p => p.frontmatter?.lang === lang)
+  .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime());
+---
+
+<PageLayout
+  title={isFr ? 'Blog — Digitia Solutions' : 'Blog — Digitia Solutions'}
+  description={isFr ? 'Articles sur l\'IA, l\'automatisation et la transformation digitale en Afrique.' : 'Articles on AI, automation and digital transformation in Africa.'}
+  lang={lang as 'fr' | 'en'}
+>
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16">
+      <h1 class="text-4xl md:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight mb-4">
+        {isFr ? 'Blog' : 'Blog'}
+      </h1>
+      <p class="text-lg text-[var(--color-text-secondary)]">
+        {isFr
+          ? 'Articles sur l\'IA, l\'automatisation et la transformation digitale en Afrique.'
+          : 'Articles on AI, automation and digital transformation in Africa.'}
+      </p>
+    </div>
+
+    {posts.length === 0 ? (
+      <div class="text-center py-16">
+        <p class="text-lg text-[var(--color-text-secondary)]">
+          {isFr ? 'Aucun article pour le moment. Revenez bientôt !' : 'No articles yet. Check back soon!'}
+        </p>
+      </div>
+    ) : (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {posts.map((post: any) => (
+          <Card>
+            <div class="flex items-center gap-2 mb-3">
+              {post.frontmatter.category && (
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[rgba(127,177,71,0.15)] text-[var(--color-electric-green)]">
+                  {post.frontmatter.category}
+                </span>
+              )}
+            </div>
+            <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mb-2 leading-snug">
+              <a href={`/${lang}/blog/${(post.file as string).split('/').pop()?.replace('.mdx', '')}`} class="no-underline hover:text-[var(--color-electric-green)] transition-colors">
+                {post.frontmatter.title}
+              </a>
+            </h3>
+            <p class="text-sm text-[var(--color-text-secondary)] mb-4 line-clamp-2">{post.frontmatter.description}</p>
+            <div class="flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
+              <span>{post.frontmatter.author}</span>
+              <span>·</span>
+              <time datetime={post.frontmatter.date}>{post.frontmatter.date}</time>
+            </div>
+          </Card>
+        ))}
+      </div>
+    )}
+  </div>
+</PageLayout>

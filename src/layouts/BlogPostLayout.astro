@@ -1,0 +1,82 @@
+---
+// BlogPostLayout — Template for blog articles
+import BaseLayout from './BaseLayout.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  date: string;
+  author?: string;
+  category?: string;
+  lang?: string;
+  readingTime?: string;
+}
+
+const {
+  title,
+  description,
+  date,
+  author = 'Madi ZONGO',
+  category,
+  lang = 'fr',
+  readingTime,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} lang={lang}>
+  <article class="section pt-32 pb-16">
+    <div class="max-w-3xl mx-auto">
+      <!-- Header -->
+      <header class="mb-12">
+        <div class="flex items-center gap-3 mb-4 flex-wrap">
+          {category && (
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[rgba(127,177,71,0.15)] text-[var(--color-electric-green)]">
+              {category}
+            </span>
+          )}
+          {readingTime && (
+            <span class="text-xs text-[var(--color-text-muted)]">{readingTime}</span>
+          )}
+        </div>
+        <h1 class="text-3xl md:text-4xl font-bold text-[var(--color-text-primary)] tracking-tight leading-tight mb-4">
+          {title}
+        </h1>
+        <p class="text-lg text-[var(--color-text-secondary)]">{description}</p>
+        <div class="flex items-center gap-2 mt-6 text-sm text-[var(--color-text-muted)]">
+          <span>{author}</span>
+          <span>·</span>
+          <time datetime={date}>{date}</time>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="prose prose-invert prose-lg max-w-none
+        prose-headings:text-[var(--color-text-primary)]
+        prose-p:text-[var(--color-text-secondary)]
+        prose-a:text-[var(--color-electric-green)]
+        prose-strong:text-[var(--color-text-primary)]
+        prose-code:text-[var(--color-electric-green)]
+        prose-pre:bg-[var(--color-slate)]
+        prose-pre:border prose-pre:border-[rgba(51,65,85,0.6)]
+        prose-li:text-[var(--color-text-secondary)]
+        prose-blockquote:border-[var(--color-electric-green)]
+        prose-blockquote:text-[var(--color-text-muted)]
+        prose-hr:border-[rgba(51,65,85,0.5)]
+      ">
+        <slot />
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-16 pt-8 section-divider">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+          <a href={`/${lang}/blog`} class="text-sm text-[var(--color-digitia-blue)] hover:text-[var(--color-electric-green)] transition-colors">
+            ← {lang === 'fr' ? 'Retour au blog' : 'Back to blog'}
+          </a>
+          <span class="text-xs text-[var(--color-text-muted)]">
+            {author} · Digitia Solutions
+          </span>
+        </div>
+      </footer>
+    </div>
+  </article>
+</BaseLayout>
