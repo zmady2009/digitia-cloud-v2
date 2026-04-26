@@ -1,29 +1,140 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 import Card from '../../../components/ui/Card.astro';
+import Button from '../../../components/ui/Button.astro';
 ---
 
 <PageLayout
   title="Automatisation n8n"
-  description="Libérez du temps et réduisez les erreurs en automatisant vos processus métier avec n8n."
+  description="Libérez du temps et réduisez les erreurs en automatisant vos processus métier avec n8n. Workflows sur mesure, intégration IA, déploiement sur votre infrastructure."
   lang="fr"
 >
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+  <!-- Hero -->
+  <div class="text-center mb-16">
+    <h1 class="text-4xl md:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+      Automatisation <span class="text-[var(--color-electric-green)]">n8n</span>
+    </h1>
+    <p class="mt-4 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
+      Des workflows intelligents qui travaillent pour vous. n8n est l'alternative open-source à Zapier et Make, déployée sur vos serveurs.
+    </p>
+  </div>
+
+  <!-- Solutions -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16">
     <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Workflows sur mesure</h3>
-      <p class="text-[var(--color-text-secondary)]">Automatisation de vos emails, rapports, saisies de données et processus récurrents.</p>
+      <div class="text-3xl mb-3">📧</div>
+      <h3 class="text-[var(--color-text-primary)] mb-3">Communication</h3>
+      <ul class="text-sm text-[var(--color-text-secondary)] space-y-2">
+        <li>• Emails automatiques personnalisés</li>
+        <li>• Notifications Telegram/Slack</li>
+        <li>• Réponses automatiques intelligentes</li>
+        <li>• Relances clients programmées</li>
+      </ul>
     </Card>
     <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Intégration IA</h3>
-      <p class="text-[var(--color-text-secondary)]">Connectez vos workflows n8n à des modèles IA pour des automatisations intelligentes.</p>
+      <div class="text-3xl mb-3">📊</div>
+      <h3 class="text-[var(--color-text-primary)] mb-3">Données & Rapports</h3>
+      <ul class="text-sm text-[var(--color-text-secondary)] space-y-2">
+        <li>• Génération de rapports automatisée</li>
+        <li>• Synchronisation entre outils</li>
+        <li>• Extraction et nettoyage de données</li>
+        <li>• Tableaux de bord auto-alimentés</li>
+      </ul>
     </Card>
     <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Déploiement VPS</h3>
-      <p class="text-[var(--color-text-secondary)]">n8n auto-hébergé sur votre infrastructure — données souveraines, coûts maîtrisés.</p>
+      <div class="text-3xl mb-3">🤖</div>
+      <h3 class="text-[var(--color-text-primary)] mb-3">IA Intégrée</h3>
+      <ul class="text-sm text-[var(--color-text-secondary)] space-y-2">
+        <li>• Classification automatique de documents</li>
+        <li>• Résumé IA d'emails et rapports</li>
+        <li>• Chatbots connectés à vos données</li>
+        <li>• Traduction automatique de contenu</li>
+      </ul>
+    </Card>
+  </div>
+
+  <!-- Bénéfices -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Ce que vous gagnez</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-16">
+    {[
+      { icon: '⏱️', title: 'Temps', value: '30-80%', desc: 'de réduction sur les tâches répétitives' },
+      { icon: '🎯', title: 'Fiabilité', value: '0 erreur', desc: 'humaine sur les processus automatisés' },
+      { icon: '💰', title: 'Économies', value: 'ROI < 3 mois', desc: 'sur l\'investissement initial' },
+    ].map((b) => (
+      <Card>
+        <div class="text-center">
+          <div class="text-3xl mb-3">{b.icon}</div>
+          <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mb-2">{b.title}</h3>
+          <div class="text-2xl font-bold text-[var(--color-electric-green)] mb-2">{b.value}</div>
+          <p class="text-sm text-[var(--color-text-secondary)]">{b.desc}</p>
+        </div>
+      </Card>
+    ))}
+  </div>
+
+  <!-- Pourquoi n8n -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Pourquoi n8n plutôt que Zapier ?</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">🔓 Open source</h3>
+      <p class="text-sm text-[var(--color-text-secondary)]">Code ouvert, gratuit pour l'auto-hébergement. Pas de limite de workflows ni de frais cachés.</p>
     </Card>
     <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Maintenance & support</h3>
-      <p class="text-[var(--color-text-secondary)]">Accompagnement continu pour faire évoluer vos automatisations.</p>
+      <h3 class="text-[var(--color-text-primary)] mb-2">🏠 Données souveraines</h3>
+      <p class="text-sm text-[var(--color-text-secondary)]">Vos workflows tournent sur VOTRE serveur. Vos données ne quittent jamais votre infrastructure.</p>
     </Card>
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">🧩 400+ connecteurs</h3>
+      <p class="text-sm text-[var(--color-text-secondary)]">Gmail, Drive, Slack, WhatsApp, Telegram, Notion, Airtable, APIs REST... tout se connecte.</p>
+    </Card>
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">🤖 Nodes IA natifs</h3>
+      <p class="text-sm text-[var(--color-text-secondary)]">Intégrez ChatGPT, Claude, Ollama directement dans vos workflows. Pas de code nécessaire.</p>
+    </Card>
+  </div>
+
+  <!-- Process -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Comment se passe un projet ?</h2>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-5xl mx-auto mb-16">
+    {[
+      { step: '①', title: 'Audit', desc: 'On identifie ensemble les processus à automatiser en priorité.' },
+      { step: '②', title: 'Conception', desc: 'Je conçois le workflow n8n et vous le présente pour validation.' },
+      { step: '③', title: 'Déploiement', desc: 'Installation sur votre serveur, tests, et formation de votre équipe.' },
+      { step: '④', title: 'Suivi', desc: 'Monitoring continu et évolutions selon vos besoins.' },
+    ].map((s, i) => (
+      <Card>
+        <div class="text-center">
+          <div class="text-2xl mb-3">{s.step}</div>
+          <h3 class="font-semibold text-[var(--color-text-primary)] mb-2">{s.title}</h3>
+          <p class="text-sm text-[var(--color-text-secondary)]">{s.desc}</p>
+        </div>
+      </Card>
+    ))}
+  </div>
+
+  <!-- FAQ -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Questions fréquentes</h2>
+  <div class="max-w-2xl mx-auto space-y-4 mb-16">
+    {[
+      { q: "Faut-il savoir coder pour utiliser n8n ?", r: "Non. L'interface visuelle de n8n permet de créer des workflows par glisser-déposer. Pour les cas simples, aucun code n'est nécessaire. Pour les automatisations avancées, un peu de JavaScript peut aider — et je m'en occupe pour vous." },
+      { q: "Et si ma connexion Internet est instable ?", r: "n8n auto-hébergé fonctionne même avec une connexion intermittente. Les workflows s'exécutent sur votre serveur, pas dans le cloud. En cas de coupure, ils reprennent automatiquement." },
+      { q: "Combien de temps pour automatiser un processus ?", r: "Un premier workflow simple (ex: email auto + notification) peut être livré en 2-3 jours. Un processus complexe avec IA prend 1-2 semaines." },
+    ].map((faq) => (
+      <Card>
+        <h3 class="text-[var(--color-text-primary)] font-medium mb-2">{faq.q}</h3>
+        <p class="text-sm text-[var(--color-text-secondary)]">{faq.r}</p>
+      </Card>
+    ))}
+  </div>
+
+  <!-- CTA -->
+  <div class="text-center">
+    <Button variant="primary" size="lg" href="/fr/contact">
+      Discuter de votre projet d'automatisation
+    </Button>
   </div>
 </PageLayout>

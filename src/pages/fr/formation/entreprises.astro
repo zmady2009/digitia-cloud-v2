@@ -1,25 +1,94 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 import Card from '../../../components/ui/Card.astro';
+import Button from '../../../components/ui/Button.astro';
 ---
 
 <PageLayout
   title="Formation Entreprises"
-  description="Formez vos équipes à l'IA avec des ateliers adaptés à votre secteur d'activité."
+  description="Formez vos équipes à l'IA avec des ateliers sur mesure adaptés à votre secteur d'activité. ONG, administration, PME — nous venons à vous."
   lang="fr"
 >
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+  <div class="text-center mb-16">
+    <h1 class="text-4xl md:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+      Formation <span class="text-[var(--color-electric-green)]">Entreprises</span>
+    </h1>
+    <p class="mt-4 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
+      Des ateliers pratiques pour donner à vos équipes les compétences IA dont elles ont besoin, sans jargon inutile.
+    </p>
+  </div>
+
+  <!-- Offres -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16">
     <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Atelier Découverte (1 jour)</h3>
-      <p class="text-[var(--color-text-secondary)]">Initiez vos équipes aux fondamentaux de l'IA générative avec des cas pratiques métier.</p>
+      <div class="text-3xl mb-4">☀️</div>
+      <h3 class="text-[var(--color-text-primary)] font-semibold mb-3">Atelier Découverte</h3>
+      <p class="text-sm text-[var(--color-text-secondary)] mb-2"><strong>1 journée — Sur site ou en ligne</strong></p>
+      <p class="text-sm text-[var(--color-text-secondary)] mb-4">Initiez vos équipes aux fondamentaux de l'IA générative. Au programme : ChatGPT, Claude, prompts efficaces, cas pratiques métier.</p>
+      <ul class="text-sm text-[var(--color-text-secondary)] space-y-1 mb-4">
+        <li>• Jusqu'à 15 participants</li>
+        <li>• Support de cours inclus</li>
+        <li>• Exercices pratiques</li>
+      </ul>
+      <span class="text-xs font-mono text-[var(--color-electric-green)]">À partir de 250 000 FCFA</span>
     </Card>
     <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Parcours sur mesure</h3>
-      <p class="text-[var(--color-text-secondary)]">Programme adapté à vos besoins : QHSE, RH, finance, communication.</p>
+      <div class="text-3xl mb-4">⚡</div>
+      <h3 class="text-[var(--color-text-primary)] font-semibold mb-3">Parcours sur Mesure</h3>
+      <p class="text-sm text-[var(--color-text-secondary)] mb-2"><strong>3-5 jours — Programme adapté</strong></p>
+      <p class="text-sm text-[var(--color-text-secondary)] mb-4">Programme conçu spécifiquement pour votre organisation. Thématiques au choix : QHSE, gestion de projet, communication, RH, finance.</p>
+      <ul class="text-sm text-[var(--color-text-secondary)] space-y-1 mb-4">
+        <li>• Audit préalable des besoins</li>
+        <li>• Cas pratiques issus de votre quotidien</li>
+        <li>• Suivi post-formation (1 mois)</li>
+      </ul>
+      <span class="text-xs font-mono text-[var(--color-electric-green)]">Sur devis</span>
     </Card>
     <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Coaching continu</h3>
-      <p class="text-[var(--color-text-secondary)]">Suivi post-formation et accompagnement dans l'adoption des outils IA.</p>
+      <div class="text-3xl mb-4">🚀</div>
+      <h3 class="text-[var(--color-text-primary)] font-semibold mb-3">Coaching Équipe</h3>
+      <p class="text-sm text-[var(--color-text-secondary)] mb-2"><strong>Accompagnement continu</strong></p>
+      <p class="text-sm text-[var(--color-text-secondary)] mb-4">Un coach IA dédié à votre équipe. Sessions hebdomadaires, revue des automatisations, aide à l'adoption des outils.</p>
+      <ul class="text-sm text-[var(--color-text-secondary)] space-y-1 mb-4">
+        <li>• 4 sessions / mois</li>
+        <li>• Support Telegram illimité</li>
+        <li>• Évolution continue du programme</li>
+      </ul>
+      <span class="text-xs font-mono text-[var(--color-electric-green)]">Abonnement mensuel</span>
     </Card>
+  </div>
+
+  <!-- Pourquoi la formation en entreprise -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Pourquoi former vos équipes à l'IA ?</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
+    {[
+      { stat: '+40%', desc: 'de productivité sur les tâches administratives' },
+      { stat: '-60%', desc: 'de temps passé sur les emails et comptes-rendus' },
+      { stat: '3 mois', desc: 'délai moyen pour un ROI positif sur la formation' },
+      { stat: '100%', desc: 'des secteurs sont impactés par l\'IA en 2026' },
+    ].map((s) => (
+      <Card>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-[var(--color-electric-green)] mb-2">{s.stat}</div>
+          <p class="text-sm text-[var(--color-text-secondary)]">{s.desc}</p>
+        </div>
+      </Card>
+    ))}
+  </div>
+
+  <!-- Secteurs -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Secteurs d'intervention</h2>
+  <div class="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto mb-16">
+    {['ONG & Humanitaire', 'Administration publique', 'Santé', 'Éducation', 'Agriculture', 'Industrie', 'Banque & Finance', 'BTP & Construction'].map((s) => (
+      <span class="px-4 py-2 rounded-full text-sm font-medium bg-[rgba(255,255,255,0.05)] text-[var(--color-text-secondary)] border border-[rgba(51,65,85,0.4)]">{s}</span>
+    ))}
+  </div>
+
+  <div class="text-center">
+    <Button variant="primary" size="lg" href="/fr/contact">
+      Demander un devis pour votre entreprise
+    </Button>
   </div>
 </PageLayout>

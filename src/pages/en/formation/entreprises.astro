@@ -1,25 +1,30 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 import Card from '../../../components/ui/Card.astro';
+import Button from '../../../components/ui/Button.astro';
 ---
 
 <PageLayout
   title="Corporate Training"
-  description="Train your teams in AI with workshops tailored to your industry."
+  description="Train your teams in AI with tailored workshops adapted to your industry."
   lang="en"
 >
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-    <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Discovery Workshop (1 day)</h3>
-      <p class="text-[var(--color-text-secondary)]">Introduce your teams to generative AI fundamentals with practical business cases.</p>
-    </Card>
-    <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Custom Program</h3>
-      <p class="text-[var(--color-text-secondary)]">Program adapted to your needs: QHSE, HR, finance, communication.</p>
-    </Card>
-    <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Continuous Coaching</h3>
-      <p class="text-[var(--color-text-secondary)]">Post-training follow-up and support in AI tool adoption.</p>
-    </Card>
+  <div class="text-center mb-16">
+    <h1 class="text-4xl md:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+      Corporate <span class="text-[var(--color-electric-green)]">Training</span>
+    </h1>
+    <p class="mt-4 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
+      Practical workshops to give your teams the AI skills they need, without unnecessary jargon.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16">
+    <Card><div class="text-3xl mb-4">☀️</div><h3 class="text-[var(--color-text-primary)] font-semibold mb-3">Discovery Workshop</h3><p class="text-sm text-[var(--color-text-secondary)] mb-2"><strong>1 day — On-site or online</strong></p><p class="text-sm text-[var(--color-text-secondary)] mb-4">Introduce your teams to generative AI fundamentals: ChatGPT, Claude, effective prompts, practical business cases.</p><ul class="text-sm text-[var(--color-text-secondary)] space-y-1 mb-4"><li>• Up to 15 participants</li><li>• Course materials included</li><li>• Hands-on exercises</li></ul><span class="text-xs font-mono text-[var(--color-electric-green)]">From €380</span></Card>
+    <Card><div class="text-3xl mb-4">⚡</div><h3 class="text-[var(--color-text-primary)] font-semibold mb-3">Custom Program</h3><p class="text-sm text-[var(--color-text-secondary)] mb-2"><strong>3-5 days — Tailored program</strong></p><p class="text-sm text-[var(--color-text-secondary)] mb-4">Program designed specifically for your organization. Topics: QHSE, project management, communication, HR, finance.</p><ul class="text-sm text-[var(--color-text-secondary)] space-y-1 mb-4"><li>• Needs assessment included</li><li>• Real-world cases from your daily work</li><li>• Post-training follow-up (1 month)</li></ul><span class="text-xs font-mono text-[var(--color-electric-green)]">Custom quote</span></Card>
+    <Card><div class="text-3xl mb-4">🚀</div><h3 class="text-[var(--color-text-primary)] font-semibold mb-3">Team Coaching</h3><p class="text-sm text-[var(--color-text-secondary)] mb-2"><strong>Continuous support</strong></p><p class="text-sm text-[var(--color-text-secondary)] mb-4">A dedicated AI coach for your team. Weekly sessions, automation review, tool adoption support.</p><ul class="text-sm text-[var(--color-text-secondary)] space-y-1 mb-4"><li>• 4 sessions/month</li><li>• Unlimited Telegram support</li><li>• Continuous program evolution</li></ul><span class="text-xs font-mono text-[var(--color-electric-green)]">Monthly subscription</span></Card>
+  </div>
+
+  <div class="text-center">
+    <Button variant="primary" size="lg" href="/en/contact">Request a quote for your company</Button>
   </div>
 </PageLayout>

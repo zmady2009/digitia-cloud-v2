@@ -1,21 +1,40 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
+import Card from '../../components/ui/Card.astro';
 ---
 
 <PageLayout
-  title="About"
-  description="Digitia Solutions — your partner for AI-powered digital transformation in Africa."
+  title="About Digitia Solutions"
+  description="Founded by Madi ZONGO, a QHSE expert with over 15 years of experience. Digitia Solutions is your partner for AI-powered digital transformation in Africa."
   lang="en"
 >
-  <div class="max-w-3xl mx-auto text-center">
-    <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed">
-      Founded by <strong class="text-[var(--color-text-primary)]">Madi ZONGO</strong>, a QHSE expert with over 15 years of experience,
-      Digitia Solutions was born from the conviction that AI can transform
-      professional practices in Africa.
-    </p>
-    <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed mt-4">
-      We combine QHSE expertise, automation tools mastery (n8n), and pedagogy
-      to support businesses and professionals in their digital transition.
-    </p>
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-16">
+      <h1 class="text-4xl md:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight mb-6">
+        About <span class="text-[var(--color-electric-green)]">Digitia</span>
+      </h1>
+      <p class="text-xl text-[var(--color-text-secondary)] leading-relaxed italic">
+        "Democratizing access to artificial intelligence for professionals and businesses in francophone Africa."
+      </p>
+    </div>
+
+    <Card class="mb-8">
+      <h2 class="text-2xl font-semibold text-[var(--color-text-primary)] mb-6">Our Story</h2>
+      <div class="space-y-4 text-[var(--color-text-secondary)]">
+        <p>Digitia Solutions was born from the meeting of <strong class="text-[var(--color-text-primary)]">15 years of QHSE expertise</strong> and a passion for artificial intelligence technologies.</p>
+        <p>Founded by <strong class="text-[var(--color-text-primary)]">Madi ZONGO</strong>, the company embodies a strong conviction: AI is not reserved for Silicon Valley giants. With the right tools — n8n for automation, Ollama for local AI — any African organization can transform its practices.</p>
+        <p>Based in Burkina Faso, Digitia Solutions operates remotely with clients across francophone Africa. Our infrastructure (VPS, n8n, AnythingLLM) allows us to deploy robust solutions without depending on American clouds.</p>
+      </div>
+    </Card>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      {[
+        { icon: '🔐', title: 'Sovereignty', desc: 'Your data, your servers, your rules. We favor open-source solutions and local hosting.' },
+        { icon: '🎯', title: 'Pragmatism', desc: 'No buzzwords. Concrete solutions that solve your real problems, adapted to your reality.' },
+        { icon: '🤝', title: 'Knowledge Transfer', desc: 'Our success is measured by your autonomy. We train your teams so they no longer need us.' },
+      ].map((v) => (
+        <Card><div class="text-3xl mb-3">{v.icon}</div><h3 class="text-[var(--color-text-primary)] font-semibold mb-2">{v.title}</h3><p class="text-sm text-[var(--color-text-secondary)]">{v.desc}</p></Card>
+      ))}
+    </div>
   </div>
 </PageLayout>

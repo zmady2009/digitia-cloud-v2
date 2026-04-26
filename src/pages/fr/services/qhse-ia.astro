@@ -1,29 +1,125 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 import Card from '../../../components/ui/Card.astro';
+import Button from '../../../components/ui/Button.astro';
+
+const isFr = true;
+const lang = 'fr';
 ---
 
 <PageLayout
   title="Conseil QHSE-IA"
-  description="Modernisez vos processus qualité, sécurité et environnement grâce à l'intelligence artificielle."
+  description="Modernisez vos processus qualité, sécurité et environnement grâce à l'intelligence artificielle. Audit augmenté, documentation intelligente, veille réglementaire automatisée."
   lang="fr"
 >
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+  <!-- Hero interne -->
+  <div class="text-center mb-16">
+    <h1 class="text-4xl md:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+      Conseil <span class="text-[var(--color-electric-green)]">QHSE-IA</span>
+    </h1>
+    <p class="mt-4 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
+      Votre expertise QHSE, augmentée par l'intelligence artificielle. Nous modernisons vos processus sans remplacer votre savoir-faire.
+    </p>
+  </div>
+
+  <!-- Avant / Après -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 max-w-4xl mx-auto">
+    <Card padding="lg">
+      <div class="text-center">
+        <span class="text-2xl">🔴</span>
+        <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mt-3 mb-3">Avant</h3>
+        <ul class="text-sm text-[var(--color-text-secondary)] space-y-2 text-left">
+          <li>• Procédures papier ou Word dispersées</li>
+          <li>• Veille réglementaire manuelle et chronophage</li>
+          <li>• Audits longs, rapports fastidieux</li>
+          <li>• Non-conformités détectées trop tard</li>
+          <li>• Équipes peu outillées face aux nouvelles normes</li>
+        </ul>
+      </div>
+    </Card>
+    <Card padding="lg">
+      <div class="text-center">
+        <span class="text-2xl">🟢</span>
+        <h3 class="text-lg font-semibold text-[var(--color-electric-green)] mt-3 mb-3">Après Digitia</h3>
+        <ul class="text-sm text-[var(--color-text-secondary)] space-y-2 text-left">
+          <li>• Documentation centralisée et générée par IA</li>
+          <li>• Veille automatisée 24/7 avec alertes</li>
+          <li>• Rapports d'audit générés en 1 clic</li>
+          <li>• Détection précoce des risques</li>
+          <li>• Équipes formées et autonomes</li>
+        </ul>
+      </div>
+    </Card>
+  </div>
+
+  <!-- Offre détaillée -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Notre offre QHSE-IA</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
     <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Audit QHSE augmenté</h3>
-      <p class="text-[var(--color-text-secondary)]">Analysez vos processus avec des outils IA pour identifier les écarts et opportunités d'amélioration.</p>
+      <h3 class="text-[var(--color-text-primary)] mb-3">🔍 Audit QHSE Augmenté</h3>
+      <p class="text-[var(--color-text-secondary)] text-sm mb-4">Analyse approfondie de vos processus QHSE avec des outils IA pour identifier les écarts, les risques et les opportunités d'amélioration. Livrable : rapport détaillé avec plan d'action priorisé.</p>
+      <span class="text-xs font-mono text-[var(--color-electric-green)]">À partir de 100 000 FCFA</span>
     </Card>
     <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Documentation intelligente</h3>
-      <p class="text-[var(--color-text-secondary)]">Générez et maintenez votre documentation QHSE avec des assistants IA spécialisés.</p>
+      <h3 class="text-[var(--color-text-primary)] mb-3">📋 Documentation Intelligente</h3>
+      <p class="text-[var(--color-text-secondary)] text-sm mb-4">Générez, maintenez et mettez à jour votre manuel QHSE, vos procédures et vos enregistrements avec des assistants IA spécialisés. Conforme ISO 9001, 14001, 45001.</p>
+      <span class="text-xs font-mono text-[var(--color-electric-green)]">Sur devis</span>
     </Card>
     <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Veille réglementaire IA</h3>
-      <p class="text-[var(--color-text-secondary)]">Automatisez votre veille normative et réglementaire avec des agents IA dédiés.</p>
+      <h3 class="text-[var(--color-text-primary)] mb-3">📡 Veille Réglementaire IA</h3>
+      <p class="text-[var(--color-text-secondary)] text-sm mb-4">Automatisez votre veille normative et réglementaire. Des agents IA surveillent les évolutions légales et vous alertent des changements qui impactent votre activité.</p>
+      <span class="text-xs font-mono text-[var(--color-electric-green)]">Abonnement mensuel</span>
     </Card>
     <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Formation QHSE-IA</h3>
-      <p class="text-[var(--color-text-secondary)]">Formez vos équipes aux outils IA appliqués au QHSE.</p>
+      <h3 class="text-[var(--color-text-primary)] mb-3">🎓 Formation QHSE-IA</h3>
+      <p class="text-[var(--color-text-secondary)] text-sm mb-4">Formez vos équipes QHSE aux outils IA. Ateliers pratiques : prompt engineering pour auditeurs, automatisation des rapports, analyse de données QHSE par IA.</p>
+      <span class="text-xs font-mono text-[var(--color-electric-green)]">À partir de 150 000 FCFA</span>
     </Card>
+  </div>
+
+  <!-- Cas d'usage -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Cas d'usage</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-16">
+    <Card>
+      <div class="text-3xl mb-3">🏭</div>
+      <h3 class="text-[var(--color-text-primary)] mb-2">PME industrielle</h3>
+      <p class="text-sm text-[var(--color-text-secondary)]">Automatisation du suivi des non-conformités et génération des rapports mensuels. Gain : 15h/mois.</p>
+    </Card>
+    <Card>
+      <div class="text-3xl mb-3">🏥</div>
+      <h3 class="text-[var(--color-text-primary)] mb-2">Établissement de santé</h3>
+      <p class="text-sm text-[var(--color-text-secondary)]">Veille réglementaire automatisée et mise à jour des procédures d'hygiène assistée par IA.</p>
+    </Card>
+    <Card>
+      <div class="text-3xl mb-3">🌍</div>
+      <h3 class="text-[var(--color-text-primary)] mb-2">ONG internationale</h3>
+      <p class="text-sm text-[var(--color-text-secondary)]">Documentation QHSE multilingue générée par IA, audits terrain avec collecte de données mobile+IA.</p>
+    </Card>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Questions fréquentes</h2>
+  <div class="max-w-2xl mx-auto space-y-4 mb-16">
+    {[
+      { q: "L'IA va-t-elle remplacer mon responsable QHSE ?", r: "Non. L'IA est un outil qui augmente les capacités de votre équipe QHSE, pas un remplacement. Elle automatise les tâches répétitives pour libérer du temps sur l'analyse et la décision." },
+      { q: "Est-ce adapté à une petite structure ?", r: "Absolument. Nos solutions sont modulaires et adaptées à la taille de votre organisation. Vous pouvez commencer par un audit léger et évoluer progressivement." },
+      { q: "Mes données sont-elles en sécurité ?", r: "Nous privilégions les solutions locales (Ollama) quand la sensibilité des données l'exige. Pour les solutions cloud, nous appliquons les standards de sécurité les plus stricts." },
+      { q: "Quel est le délai pour voir des résultats ?", r: "Un audit QHSE-IA produit des recommandations exploitables en 2 semaines. Les gains de temps liés à l'automatisation sont visibles dès le premier mois." },
+    ].map((faq) => (
+      <Card>
+        <h3 class="text-[var(--color-text-primary)] font-medium mb-2">{faq.q}</h3>
+        <p class="text-sm text-[var(--color-text-secondary)]">{faq.r}</p>
+      </Card>
+    ))}
+  </div>
+
+  <!-- CTA -->
+  <div class="text-center">
+    <Button variant="primary" size="lg" href="/fr/contact">
+      Demander un audit gratuit
+    </Button>
   </div>
 </PageLayout>

@@ -1,33 +1,116 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
+import Card from '../../components/ui/Card.astro';
+import Button from '../../components/ui/Button.astro';
 ---
 
 <PageLayout
-  title="Contact"
-  description="Une question ? Un projet ? Contactez-nous."
+  title="Contactez Digitia Solutions"
+  description="Une question ? Un projet ? Contactez-nous pour une consultation gratuite. Nous vous répondrons dans les 24 heures."
   lang="fr"
 >
   <div class="max-w-2xl mx-auto">
-    <div class="volt-card p-8">
-      <p class="text-[var(--color-text-secondary)] mb-6">
-        Remplissez le formulaire ci-dessous ou écrivez-nous directement.
-        Nous vous répondrons dans les 24 heures.
+    <div class="text-center mb-12">
+      <h1 class="text-3xl md:text-4xl font-bold text-[var(--color-text-primary)] tracking-tight">
+        Parlons de <span class="text-[var(--color-electric-green)]">votre projet</span>
+      </h1>
+      <p class="mt-4 text-lg text-[var(--color-text-secondary)]">
+        Remplissez le formulaire ci-dessous. Nous vous répondrons dans les 24 heures.
       </p>
-      <form class="space-y-5">
-        <div>
-          <label class="block text-sm font-medium text-[var(--color-text-primary)] mb-1.5">Nom complet</label>
-          <input type="text" class="w-full bg-[var(--color-deep-blue)] border border-[var(--color-slate-light)] rounded-lg px-4 py-2.5 text-[var(--color-text-primary)] focus:border-[var(--color-electric-green)] focus:outline-none" placeholder="Votre nom" />
+    </div>
+
+    <Card padding="lg">
+      <form id="contact-form" class="space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="name" class="block text-sm font-medium text-[var(--color-text-primary)] mb-1.5">Nom complet *</label>
+            <input type="text" id="name" name="name" required
+              class="w-full bg-[var(--color-deep-blue)] border border-[var(--color-slate-light)] rounded-lg px-4 py-3 text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-electric-green)] focus:outline-none focus:ring-1 focus:ring-[var(--color-electric-green)] transition-all"
+              placeholder="Votre nom" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-[var(--color-text-primary)] mb-1.5">Email *</label>
+            <input type="email" id="email" name="email" required
+              class="w-full bg-[var(--color-deep-blue)] border border-[var(--color-slate-light)] rounded-lg px-4 py-3 text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-electric-green)] focus:outline-none focus:ring-1 focus:ring-[var(--color-electric-green)] transition-all"
+              placeholder="vous@exemple.com" />
+          </div>
         </div>
+
         <div>
-          <label class="block text-sm font-medium text-[var(--color-text-primary)] mb-1.5">Email</label>
-          <input type="email" class="w-full bg-[var(--color-deep-blue)] border border-[var(--color-slate-light)] rounded-lg px-4 py-2.5 text-[var(--color-text-primary)] focus:border-[var(--color-electric-green)] focus:outline-none" placeholder="vous@exemple.com" />
+          <label for="company" class="block text-sm font-medium text-[var(--color-text-primary)] mb-1.5">Entreprise (optionnel)</label>
+          <input type="text" id="company" name="company"
+            class="w-full bg-[var(--color-deep-blue)] border border-[var(--color-slate-light)] rounded-lg px-4 py-3 text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-electric-green)] focus:outline-none focus:ring-1 focus:ring-[var(--color-electric-green)] transition-all"
+            placeholder="Nom de votre organisation" />
         </div>
+
         <div>
-          <label class="block text-sm font-medium text-[var(--color-text-primary)] mb-1.5">Message</label>
-          <textarea rows={4} class="w-full bg-[var(--color-deep-blue)] border border-[var(--color-slate-light)] rounded-lg px-4 py-2.5 text-[var(--color-text-primary)] focus:border-[var(--color-electric-green)] focus:outline-none" placeholder="Votre message..."></textarea>
+          <label for="service" class="block text-sm font-medium text-[var(--color-text-primary)] mb-1.5">Service qui vous intéresse</label>
+          <select id="service" name="service"
+            class="w-full bg-[var(--color-deep-blue)] border border-[var(--color-slate-light)] rounded-lg px-4 py-3 text-[var(--color-text-primary)] focus:border-[var(--color-electric-green)] focus:outline-none focus:ring-1 focus:ring-[var(--color-electric-green)] transition-all appearance-none">
+            <option value="">Sélectionnez...</option>
+            <option value="qhse-ia">Conseil QHSE-IA</option>
+            <option value="automatisation">Automatisation n8n</option>
+            <option value="formation-individuel">Formation — Cursus IA</option>
+            <option value="formation-entreprise">Formation — Entreprise</option>
+            <option value="autre">Autre</option>
+          </select>
         </div>
-        <button type="submit" class="volt-btn volt-btn-primary w-full">Envoyer le message</button>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-[var(--color-text-primary)] mb-1.5">Message *</label>
+          <textarea id="message" name="message" rows={5} required
+            class="w-full bg-[var(--color-deep-blue)] border border-[var(--color-slate-light)] rounded-lg px-4 py-3 text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-electric-green)] focus:outline-none focus:ring-1 focus:ring-[var(--color-electric-green)] transition-all resize-none"
+            placeholder="Décrivez votre projet ou votre besoin..."></textarea>
+        </div>
+
+        <div id="form-status" class="hidden"></div>
+
+        <Button variant="primary" type="submit" class="w-full">
+          Envoyer le message
+        </Button>
       </form>
+    </Card>
+
+    <!-- Contact direct -->
+    <div class="mt-8 text-center text-sm text-[var(--color-text-muted)]">
+      <p>Ou écrivez-nous directement : <a href="mailto:contact@digitia.cloud" class="text-[var(--color-electric-green)] hover:underline">contact@digitia.cloud</a></p>
     </div>
   </div>
 </PageLayout>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status!.className = 'text-sm text-[var(--color-text-secondary)]';
+    status!.textContent = 'Envoi en cours...';
+
+    const data = {
+      name: (document.getElementById('name') as HTMLInputElement).value,
+      email: (document.getElementById('email') as HTMLInputElement).value,
+      company: (document.getElementById('company') as HTMLInputElement).value,
+      service: (document.getElementById('service') as HTMLSelectElement).value,
+      message: (document.getElementById('message') as HTMLTextAreaElement).value,
+    };
+
+    try {
+      const res = await fetch('https://n8n.digitia.cloud/webhook/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      if (res.ok) {
+        window.location.href = '/fr/merci';
+      } else {
+        status!.className = 'text-sm text-[#E94560]';
+        status!.textContent = 'Erreur. Veuillez réessayer ou nous écrire à contact@digitia.cloud.';
+      }
+    } catch {
+      status!.className = 'text-sm text-[#E94560]';
+      status!.textContent = 'Erreur réseau. Veuillez vérifier votre connexion et réessayer.';
+    }
+  });
+</script>

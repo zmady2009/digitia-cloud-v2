@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Button from '../../components/ui/Button.astro';
+---
+
+<PageLayout
+  title="Thank You — Digitia Solutions"
+  description="Your message has been sent. We will respond within 24 hours."
+  lang="en"
+>
+  <div class="max-w-xl mx-auto text-center py-16">
+    <div class="text-6xl mb-6">✅</div>
+    <h1 class="text-3xl font-bold text-[var(--color-text-primary)] mb-4">Message sent!</h1>
+    <p class="text-lg text-[var(--color-text-secondary)] mb-8">
+      Thank you for contacting us. We have received your message and will respond within <strong class="text-[var(--color-electric-green)]">24 hours</strong>.
+    </p>
+    <div class="flex items-center justify-center gap-4 flex-wrap">
+      <Button variant="primary" href="/en/services/qhse-ia">Our services</Button>
+      <Button variant="ghost" href="/en/formation/cursus-ia">AI Curriculum</Button>
+    </div>
+  </div>
+</PageLayout>

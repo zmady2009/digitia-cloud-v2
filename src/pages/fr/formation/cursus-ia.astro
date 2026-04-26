@@ -6,35 +6,127 @@ import Button from '../../../components/ui/Button.astro';
 ---
 
 <PageLayout
-  title="Cursus IA Complet"
-  description="De votre première conversation avec ChatGPT jusqu'à la construction de votre propre agent IA autonome."
+  title="Cursus IA Complet — Digitia Academy"
+  description="De votre première conversation avec ChatGPT jusqu'à la construction de votre propre agent IA autonome. 4 niveaux, 72h, 100% en ligne."
   lang="fr"
 >
-  <div class="max-w-5xl mx-auto">
-    <!-- 4 Niveaux -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-16">
-      {[
-        { level: 'l1', title: 'Découverte', desc: 'Premiers pas avec l\'IA générative', hours: '6h', free: true },
-        { level: 'l2', title: 'Fondations', desc: 'Prompt engineering, outils créatifs', hours: '6h', free: true },
-        { level: 'l3', title: 'Praticien IA', desc: 'Écosystèmes avancés, workflows', hours: '25h', free: false },
-        { level: 'l4', title: 'Architecte IA', desc: 'n8n, agents, IA locale, RAG', hours: '35h', free: false },
-      ].map(n => (
-        <Card>
-          <div class="flex items-center gap-2 mb-3">
-            <Badge level={n.level as 'l1'|'l2'|'l3'|'l4'}>Niveau {n.level === 'l1' ? '1' : n.level === 'l2' ? '2' : n.level === 'l3' ? '3' : '4'}</Badge>
-            <span class="text-xs text-[var(--color-text-muted)]">{n.free ? 'Gratuit' : 'Payant'}</span>
-          </div>
-          <h3 class="text-[var(--color-text-primary)] mb-1">{n.title}</h3>
-          <p class="text-sm text-[var(--color-text-secondary)] mb-2">{n.desc}</p>
-          <span class="text-xs font-mono text-[var(--color-electric-green)]">{n.hours}</span>
-        </Card>
-      ))}
-    </div>
+  <!-- Hero -->
+  <div class="text-center mb-16">
+    <Badge variant="green">Formation</Badge>
+    <h1 class="mt-4 text-4xl md:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+      Cursus <span class="text-[var(--color-electric-green)]">IA Complet</span>
+    </h1>
+    <p class="mt-4 text-xl text-[var(--color-text-secondary)] max-w-3xl mx-auto italic">
+      « De ta première conversation avec ChatGPT jusqu'à la construction de ton propre agent IA autonome déployé sur ton serveur. »
+    </p>
+  </div>
 
-    <div class="text-center">
-      <Button variant="primary" size="lg" href="https://openacademie.com/cours/cursus-ia">
-        Commencer gratuitement sur OpenAcademie
-      </Button>
-    </div>
+  <!-- 4 Niveaux détaillés -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    {[
+      { level: 'l1' as const, title: 'Découverte', hours: '6h', price: 'Gratuit', desc: 'Premiers pas avec l\'IA générative. Apprenez à dialoguer avec ChatGPT, Claude et Gemini.' },
+      { level: 'l2' as const, title: 'Fondations', hours: '6h', price: 'Gratuit', desc: 'Prompt engineering avancé, outils créatifs (NotebookLM, Gamma AI), éthique & sécurité.' },
+      { level: 'l3' as const, title: 'Praticien IA', hours: '25h', price: '45 000 FCFA', desc: 'Écosystèmes avancés, workflows métiers, création multimédia IA, projet appliqué.' },
+      { level: 'l4' as const, title: 'Architecte IA', hours: '35h', price: '75 000 FCFA', desc: 'n8n, agents autonomes, MCP, IA locale (Ollama), RAG, projet capstone.' },
+    ].map((n) => (
+      <Card>
+        <div class="flex items-center gap-2 mb-3">
+          <Badge level={n.level}>Niveau {n.level === 'l1' ? '1' : n.level === 'l2' ? '2' : n.level === 'l3' ? '3' : '4'}</Badge>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full {n.price === 'Gratuit' ? 'bg-[rgba(127,177,71,0.15)] text-[var(--color-electric-green)]' : 'bg-[rgba(245,166,35,0.15)] text-[var(--color-gold)]'}">{n.price}</span>
+        </div>
+        <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mb-2">{n.title}</h3>
+        <p class="text-sm text-[var(--color-text-secondary)] mb-3">{n.desc}</p>
+        <span class="text-xs font-mono text-[var(--color-electric-green)]">{n.hours}</span>
+      </Card>
+    ))}
+  </div>
+
+  <!-- Ce qui rend ce cursus unique -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Pourquoi ce cursus est unique</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16">
+    <Card>
+      <div class="text-3xl mb-4">🔒</div>
+      <h3 class="text-[var(--color-text-primary)] font-semibold mb-3">IA locale & souveraine ★★</h3>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+        Module signature du cursus. Apprenez à faire tourner des IA puissantes sur vos propres machines avec Ollama et AnythingLLM — sans connexion Internet, sans abonnement, sans envoyer vos données dans le cloud. <strong class="text-[var(--color-gold)]">Aucune formation francophone ne couvre ce sujet aujourd'hui.</strong>
+      </p>
+    </Card>
+    <Card>
+      <div class="text-3xl mb-4">⚡</div>
+      <h3 class="text-[var(--color-text-primary)] font-semibold mb-3">Automatisation avec n8n ★</h3>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+        Maîtrisez l'outil d'automatisation open-source le plus puissant. Créez des workflows qui connectent vos emails, vos données, vos APIs et l'IA. <strong class="text-[var(--color-gold)]">Très peu de formations francophones couvrent sérieusement n8n.</strong>
+      </p>
+    </Card>
+    <Card>
+      <div class="text-3xl mb-4">🌍</div>
+      <h3 class="text-[var(--color-text-primary)] font-semibold mb-3">Contexte africain</h3>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+        Études de cas adaptées : ONG, PME locales, administration. Contenu accessible offline (format texte + vidéo). Adapté aux connexions à faible bande passante. Paiement en FCFA, échelonné possible.
+      </p>
+    </Card>
+  </div>
+
+  <!-- Programme détaillé -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Programme détaillé</h2>
+  <div class="max-w-3xl mx-auto space-y-3 mb-16">
+    {[
+      { section: '🆓 VERSION GRATUITE — Niveaux 1 & 2 (12h)', modules: ['Module 0 : Onboarding et positionnement (30 min)', 'Module 1 : Comprendre l\'IA générative (2 h)', 'Module 2 : ChatGPT, Claude, Gemini côte à côte (3 h)', 'Module 3 : Prompt engineering fondamental (3 h)', 'Module 4 : NotebookLM — Travailler avec des documents (1 h 30)', 'Module 5 : Gamma AI — Création rapide (1 h)', 'Module 6 : Éthique, sécurité et hygiène numérique (1 h)', 'Quiz final certifiant + Badge « Fondations IA »'] },
+      { section: '💎 VERSION PAYANTE — Niveau 3 : Praticien IA (25h)', modules: ['P1 : Écosystème Claude approfondi (4 h)', 'P2 : Écosystème ChatGPT/OpenAI (4 h)', 'P3 : Google AI Studio et Gemini Pro (3 h)', 'P4 : Workflows métiers — 3 parcours au choix (6 h)', 'P5 : Création multimédia avancée (4 h)', 'P6 : Projet appliqué + Certificat (4 h)'] },
+      { section: '👑 VERSION PAYANTE — Niveau 4 : Architecte IA (35h)', modules: ['A1 : Automatisation IA avec n8n ★ (6 h)', 'A2 : Agents autonomes — Claude Code, Manus AI (6 h)', 'A3 : MCP — Connecter l\'IA à ses outils (4 h)', 'A4 : IA locale — Ollama + AnythingLLM ★★ (7 h)', 'A5 : RAG — Chatbots sur vos propres données (4 h)', 'A6 : Projet Capstone + Certificat « Architecte IA » (8 h)'] },
+    ].map((section) => (
+      <Card>
+        <h3 class="text-[var(--color-text-primary)] font-semibold mb-4">{section.section}</h3>
+        <ul class="space-y-2">
+          {section.modules.map((m) => (
+            <li class="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]">
+              <span class="text-[var(--color-electric-green)] mt-0.5">▸</span>
+              {m}
+            </li>
+          ))}
+        </ul>
+      </Card>
+    ))}
+  </div>
+
+  <!-- Outils couverts -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Outils que vous maîtriserez</h2>
+  <div class="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto mb-16">
+    {['ChatGPT', 'Claude', 'Gemini', 'NotebookLM', 'Gamma AI', 'n8n', 'Ollama', 'AnythingLLM', 'Claude Code', 'Manus AI', 'Flux', 'HeyGen', 'ElevenLabs', 'Suno'].map((tool) => (
+      <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-[rgba(255,255,255,0.05)] text-[var(--color-text-secondary)] border border-[rgba(51,65,85,0.4)]">{tool}</span>
+    ))}
+  </div>
+
+  <!-- Tarifs -->
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Tarifs</h2>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto mb-16">
+    {[
+      { name: 'Niveaux 1 & 2', price: 'Gratuit', desc: '12h de contenu', cta: 'Commencer', highlight: false },
+      { name: 'Praticien IA', price: '45 000 FCFA', desc: 'Niveau 3 — 25h', cta: 'S\'inscrire', highlight: false },
+      { name: 'Architecte IA', price: '75 000 FCFA', desc: 'Niveau 4 — 35h', cta: 'S\'inscrire', highlight: true },
+      { name: 'Bundle Complet', price: '100 000 FCFA', desc: 'Praticien + Architecte', cta: 'Meilleur choix', highlight: false },
+    ].map((plan) => (
+      <Card>
+        <div class="text-center">
+          {plan.highlight && <Badge variant="gold" class="mb-2">Recommandé</Badge>}
+          <h3 class="text-[var(--color-text-primary)] font-semibold mb-2">{plan.name}</h3>
+          <div class="text-2xl font-bold text-[var(--color-electric-green)] mb-2">{plan.price}</div>
+          <p class="text-sm text-[var(--color-text-secondary)] mb-4">{plan.desc}</p>
+          <Button variant={plan.highlight ? 'primary' : 'ghost'} size="sm" href="https://openacademie.com/cours/cursus-ia">{plan.cta}</Button>
+        </div>
+      </Card>
+    ))}
+  </div>
+
+  <!-- CTA Final -->
+  <div class="text-center pb-8">
+    <p class="text-sm text-[var(--color-text-muted)] mb-6">Paiement en 3× disponible. Certificat officiel signé OpenAcademie : 5 000 FCFA (optionnel).</p>
+    <Button variant="primary" size="lg" href="https://openacademie.com/cours/cursus-ia">
+      Commencer gratuitement sur OpenAcademie
+    </Button>
   </div>
 </PageLayout>

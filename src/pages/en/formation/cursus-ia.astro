@@ -7,33 +7,46 @@ import Button from '../../../components/ui/Button.astro';
 
 <PageLayout
   title="Complete AI Curriculum"
-  description="From your first conversation with ChatGPT to building your own autonomous AI agent."
+  description="From your first conversation with ChatGPT to building your own autonomous AI agent. 4 levels, 72h, 100% online."
   lang="en"
 >
-  <div class="max-w-5xl mx-auto">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-16">
-      {[
-        { level: 'l1', title: 'Discovery', desc: 'First steps with generative AI', hours: '6h', free: true },
-        { level: 'l2', title: 'Foundations', desc: 'Prompt engineering, creative tools', hours: '6h', free: true },
-        { level: 'l3', title: 'AI Practitioner', desc: 'Advanced ecosystems, workflows', hours: '25h', free: false },
-        { level: 'l4', title: 'AI Architect', desc: 'n8n, agents, local AI, RAG', hours: '35h', free: false },
-      ].map(n => (
-        <Card>
-          <div class="flex items-center gap-2 mb-3">
-            <Badge level={n.level as 'l1'|'l2'|'l3'|'l4'}>Level {n.level === 'l1' ? '1' : n.level === 'l2' ? '2' : n.level === 'l3' ? '3' : '4'}</Badge>
-            <span class="text-xs text-[var(--color-text-muted)]">{n.free ? 'Free' : 'Paid'}</span>
-          </div>
-          <h3 class="text-[var(--color-text-primary)] mb-1">{n.title}</h3>
-          <p class="text-sm text-[var(--color-text-secondary)] mb-2">{n.desc}</p>
-          <span class="text-xs font-mono text-[var(--color-electric-green)]">{n.hours}</span>
-        </Card>
-      ))}
-    </div>
+  <div class="text-center mb-16">
+    <Badge variant="green">Training</Badge>
+    <h1 class="mt-4 text-4xl md:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+      Complete <span class="text-[var(--color-electric-green)]">AI Curriculum</span>
+    </h1>
+    <p class="mt-4 text-xl text-[var(--color-text-secondary)] max-w-3xl mx-auto italic">
+      "From your first conversation with ChatGPT to building your own autonomous AI agent deployed on your server."
+    </p>
+  </div>
 
-    <div class="text-center">
-      <Button variant="primary" size="lg" href="https://openacademie.com/courses/ai-curriculum">
-        Start free on OpenAcademie
-      </Button>
-    </div>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    {[
+      { level: 'l1' as const, title: 'Discovery', hours: '6h', price: 'Free' },
+      { level: 'l2' as const, title: 'Foundations', hours: '6h', price: 'Free' },
+      { level: 'l3' as const, title: 'AI Practitioner', hours: '25h', price: '€69' },
+      { level: 'l4' as const, title: 'AI Architect', hours: '35h', price: '€115' },
+    ].map((n) => (
+      <Card>
+        <div class="flex items-center gap-2 mb-3">
+          <Badge level={n.level}>Level {n.level === 'l1' ? '1' : n.level === 'l2' ? '2' : n.level === 'l3' ? '3' : '4'}</Badge>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full {n.price === 'Free' ? 'bg-[rgba(127,177,71,0.15)] text-[var(--color-electric-green)]' : 'bg-[rgba(245,166,35,0.15)] text-[var(--color-gold)]'}">{n.price}</span>
+        </div>
+        <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mb-2">{n.title}</h3>
+        <span class="text-xs font-mono text-[var(--color-electric-green)]">{n.hours}</span>
+      </Card>
+    ))}
+  </div>
+
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Why this curriculum is unique</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16">
+    <Card><div class="text-3xl mb-4">🔒</div><h3 class="text-[var(--color-text-primary)] font-semibold mb-3">Local & Sovereign AI ★★</h3><p class="text-sm text-[var(--color-text-secondary)]">Signature module. Learn to run powerful AI on your own machines with Ollama and AnythingLLM — no Internet, no subscription, your data stays local. <strong class="text-[var(--color-gold)]">No French-language training covers this today.</strong></p></Card>
+    <Card><div class="text-3xl mb-4">⚡</div><h3 class="text-[var(--color-text-primary)] font-semibold mb-3">Automation with n8n ★</h3><p class="text-sm text-[var(--color-text-secondary)]">Master the most powerful open-source automation tool. Create workflows connecting emails, data, APIs and AI. <strong class="text-[var(--color-gold)]">Very few French courses seriously cover n8n.</strong></p></Card>
+    <Card><div class="text-3xl mb-4">🌍</div><h3 class="text-[var(--color-text-primary)] font-semibold mb-3">African Context</h3><p class="text-sm text-[var(--color-text-secondary)]">Adapted case studies: NGOs, local SMEs, administration. Offline-accessible content (text + video). Low-bandwidth friendly. FCFA payment available.</p></Card>
+  </div>
+
+  <div class="text-center pb-8">
+    <Button variant="primary" size="lg" href="https://openacademie.com/courses/ai-curriculum">Start free on OpenAcademie</Button>
   </div>
 </PageLayout>

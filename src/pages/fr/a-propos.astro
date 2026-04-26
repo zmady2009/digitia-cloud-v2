@@ -1,21 +1,70 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
+import Card from '../../components/ui/Card.astro';
 ---
 
 <PageLayout
-  title="À propos"
-  description="Digitia Solutions — votre partenaire pour la transformation digitale par l'IA en Afrique."
+  title="À propos de Digitia Solutions"
+  description="Fondée par Madi ZONGO, expert QHSE avec plus de 15 ans d'expérience, Digitia Solutions est votre partenaire pour la transformation digitale par l'IA en Afrique."
   lang="fr"
 >
-  <div class="max-w-3xl mx-auto text-center">
-    <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed">
-      Fondée par <strong class="text-[var(--color-text-primary)]">Madi ZONGO</strong>, expert QHSE avec plus de 15 ans d'expérience,
-      Digitia Solutions est née de la conviction que l'intelligence artificielle peut transformer
-      les pratiques professionnelles en Afrique.
-    </p>
-    <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed mt-4">
-      Nous combinons expertise QHSE, maîtrise des outils d'automatisation (n8n) et pédagogie
-      pour accompagner les entreprises et les professionnels dans leur transition numérique.
-    </p>
+  <div class="max-w-3xl mx-auto">
+    <!-- Mission -->
+    <div class="text-center mb-16">
+      <h1 class="text-4xl md:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight mb-6">
+        À propos de <span class="text-[var(--color-electric-green)]">Digitia</span>
+      </h1>
+      <p class="text-xl text-[var(--color-text-secondary)] leading-relaxed italic">
+        « Démocratiser l'accès à l'intelligence artificielle pour les professionnels et les entreprises d'Afrique francophone. »
+      </p>
+    </div>
+
+    <!-- Histoire -->
+    <Card class="mb-8">
+      <h2 class="text-2xl font-semibold text-[var(--color-text-primary)] mb-6">Notre histoire</h2>
+      <div class="space-y-4 text-[var(--color-text-secondary)]">
+        <p>
+          Digitia Solutions est née de la rencontre entre <strong class="text-[var(--color-text-primary)]">15 ans d'expertise QHSE</strong> et une passion pour les technologies d'intelligence artificielle.
+        </p>
+        <p>
+          Fondée par <strong class="text-[var(--color-text-primary)]">Madi ZONGO</strong>, la société incarne une conviction forte : l'IA n'est pas réservée aux géants de la Silicon Valley. Avec les bons outils — n8n pour l'automatisation, Ollama pour l'IA locale — toute organisation africaine peut transformer ses pratiques.
+        </p>
+        <p>
+          Basée au Burkina Faso, Digitia Solutions opère à distance avec des clients dans toute l'Afrique francophone. Notre infrastructure (VPS, n8n, AnythingLLM) nous permet de déployer des solutions robustes sans dépendre des clouds américains.
+        </p>
+      </div>
+    </Card>
+
+    <!-- Valeurs -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      {[
+        { icon: '🔐', title: 'Souveraineté', desc: 'Vos données, vos serveurs, vos règles. Nous privilégions les solutions open-source et l\'hébergement local.' },
+        { icon: '🎯', title: 'Pragmatisme', desc: 'Pas de buzzwords. Des solutions concrètes qui résolvent vos vrais problèmes, adaptées à votre réalité.' },
+        { icon: '🤝', title: 'Transmission', desc: 'Notre succès se mesure à votre autonomie. Nous formons vos équipes pour qu\'elles n\'aient plus besoin de nous.' },
+      ].map((v) => (
+        <Card>
+          <div class="text-3xl mb-3">{v.icon}</div>
+          <h3 class="text-[var(--color-text-primary)] font-semibold mb-2">{v.title}</h3>
+          <p class="text-sm text-[var(--color-text-secondary)]">{v.desc}</p>
+        </Card>
+      ))}
+    </div>
+
+    <!-- Chiffres -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      {[
+        { value: '15+', label: 'ans d\'expertise' },
+        { value: '2', label: 'plateformes (Digitia + OpenAcademie)' },
+        { value: '400+', label: 'connecteurs n8n maîtrisés' },
+        { value: '24/7', label: 'support client' },
+      ].map((c) => (
+        <Card>
+          <div class="text-center">
+            <div class="text-2xl font-bold text-[var(--color-electric-green)]">{c.value}</div>
+            <div class="text-xs text-[var(--color-text-muted)] mt-1">{c.label}</div>
+          </div>
+        </Card>
+      ))}
+    </div>
   </div>
 </PageLayout>

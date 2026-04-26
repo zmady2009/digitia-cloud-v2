@@ -1,29 +1,38 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 import Card from '../../../components/ui/Card.astro';
+import Button from '../../../components/ui/Button.astro';
 ---
 
 <PageLayout
   title="QHSE-AI Consulting"
-  description="Modernize your quality, safety, and environmental processes with artificial intelligence."
+  description="Modernize your quality, safety, and environmental processes with artificial intelligence. Augmented audit, smart documentation, automated regulatory watch."
   lang="en"
 >
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-    <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">AI-Augmented Audit</h3>
-      <p class="text-[var(--color-text-secondary)]">Analyze your processes with AI tools to identify gaps and improvement opportunities.</p>
-    </Card>
-    <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">Smart Documentation</h3>
-      <p class="text-[var(--color-text-secondary)]">Generate and maintain your QHSE documentation with specialized AI assistants.</p>
-    </Card>
-    <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">AI Regulatory Watch</h3>
-      <p class="text-[var(--color-text-secondary)]">Automate your regulatory monitoring with dedicated AI agents.</p>
-    </Card>
-    <Card>
-      <h3 class="text-[var(--color-text-primary)] mb-2">QHSE-AI Training</h3>
-      <p class="text-[var(--color-text-secondary)]">Train your teams on AI tools applied to QHSE.</p>
-    </Card>
+  <div class="text-center mb-16">
+    <h1 class="text-4xl md:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+      <span class="text-[var(--color-electric-green)]">QHSE-AI</span> Consulting
+    </h1>
+    <p class="mt-4 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
+      Your QHSE expertise, augmented by artificial intelligence. We modernize your processes without replacing your know-how.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 max-w-4xl mx-auto">
+    <Card><div class="text-center"><span class="text-2xl">🔴</span><h3 class="text-lg font-semibold text-[var(--color-text-primary)] mt-3 mb-3">Before</h3><ul class="text-sm text-[var(--color-text-secondary)] space-y-2 text-left"><li>• Paper or scattered Word procedures</li><li>• Manual, time-consuming regulatory watch</li><li>• Long audits, tedious reports</li><li>• Non-conformities detected too late</li></ul></div></Card>
+    <Card><div class="text-center"><span class="text-2xl">🟢</span><h3 class="text-lg font-semibold text-[var(--color-electric-green)] mt-3 mb-3">After Digitia</h3><ul class="text-sm text-[var(--color-text-secondary)] space-y-2 text-left"><li>• Centralized, AI-generated documentation</li><li>• Automated 24/7 regulatory monitoring</li><li>• Audit reports generated in 1 click</li><li>• Early risk detection</li></ul></div></Card>
+  </div>
+
+  <div class="section-divider mb-16"></div>
+  <h2 class="text-center text-[var(--color-text-primary)] mb-12">Our QHSE-AI offer</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
+    <Card><h3 class="text-[var(--color-text-primary)] mb-3">🔍 Augmented Audit</h3><p class="text-[var(--color-text-secondary)] text-sm mb-4">In-depth analysis of your QHSE processes with AI tools. Deliverable: detailed report with prioritized action plan.</p><span class="text-xs font-mono text-[var(--color-electric-green)]">From €150</span></Card>
+    <Card><h3 class="text-[var(--color-text-primary)] mb-3">📋 Smart Documentation</h3><p class="text-[var(--color-text-secondary)] text-sm mb-4">Generate and maintain your QHSE manual with specialized AI assistants. ISO 9001, 14001, 45001 compliant.</p><span class="text-xs font-mono text-[var(--color-electric-green)]">Custom quote</span></Card>
+    <Card><h3 class="text-[var(--color-text-primary)] mb-3">📡 AI Regulatory Watch</h3><p class="text-[var(--color-text-secondary)] text-sm mb-4">Automated regulatory monitoring. AI agents track legal changes and alert you on impacts to your business.</p><span class="text-xs font-mono text-[var(--color-electric-green)]">Monthly subscription</span></Card>
+    <Card><h3 class="text-[var(--color-text-primary)] mb-3">🎓 QHSE-AI Training</h3><p class="text-[var(--color-text-secondary)] text-sm mb-4">Train your QHSE teams on AI tools. Practical workshops: prompt engineering for auditors, report automation.</p><span class="text-xs font-mono text-[var(--color-electric-green)]">From €230</span></Card>
+  </div>
+
+  <div class="text-center">
+    <Button variant="primary" size="lg" href="/en/contact">Request a free audit</Button>
   </div>
 </PageLayout>
