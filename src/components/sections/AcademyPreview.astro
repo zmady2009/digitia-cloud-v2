@@ -1,0 +1,111 @@
+---
+// AcademyPreview — 4 levels timeline + CTA
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = 'fr' } = Astro.props;
+const isFr = lang === 'fr';
+
+const levels = [
+  {
+    level: 'l1' as const,
+    title: isFr ? 'Découverte' : 'Discovery',
+    desc: isFr ? 'Premiers pas avec l\'IA générative' : 'First steps with generative AI',
+    hours: '6h',
+    free: true,
+    modules: isFr ? ['Comprendre l\'IA', 'ChatGPT/Claude/Gemini', 'Prompt engineering'] : ['Understanding AI', 'ChatGPT/Claude/Gemini', 'Prompt engineering'],
+  },
+  {
+    level: 'l2' as const,
+    title: isFr ? 'Fondations' : 'Foundations',
+    desc: isFr ? 'Outils créatifs & productivité' : 'Creative tools & productivity',
+    hours: '6h',
+    free: true,
+    modules: isFr ? ['NotebookLM', 'Gamma AI', 'Éthique & sécurité'] : ['NotebookLM', 'Gamma AI', 'Ethics & security'],
+  },
+  {
+    level: 'l3' as const,
+    title: isFr ? 'Praticien IA' : 'AI Practitioner',
+    desc: isFr ? 'Écosystèmes avancés & workflows métiers' : 'Advanced ecosystems & business workflows',
+    hours: '25h',
+    free: false,
+    modules: isFr ? ['Claude avancé', 'GPTs personnalisés', 'Multimédia IA'] : ['Advanced Claude', 'Custom GPTs', 'AI Multimedia'],
+  },
+  {
+    level: 'l4' as const,
+    title: isFr ? 'Architecte IA' : 'AI Architect',
+    desc: isFr ? 'n8n, agents autonomes, IA locale' : 'n8n, autonomous agents, local AI',
+    hours: '35h',
+    free: false,
+    modules: isFr ? ['n8n ★', 'Agents autonomes', 'Ollama ★★'] : ['n8n ★', 'Autonomous agents', 'Ollama ★★'],
+  },
+];
+---
+
+<section class="section">
+  <div class="section-divider mb-16"></div>
+
+  <div class="text-center mb-8">
+    <Badge variant="green">{isFr ? 'Formation' : 'Training'}</Badge>
+  </div>
+  <div class="text-center mb-16">
+    <h2 class="text-[var(--color-text-primary)]">
+      {isFr ? 'Cursus IA — 4 niveaux' : 'AI Curriculum — 4 levels'}
+    </h2>
+    <p class="mt-4 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
+      {isFr
+        ? 'De votre première conversation avec ChatGPT jusqu\'à la construction de votre propre agent IA autonome.'
+        : 'From your first conversation with ChatGPT to building your own autonomous AI agent.'}
+    </p>
+  </div>
+
+  <!-- Timeline -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+    {levels.map((n) => (
+      <Card>
+        <div class="flex items-center gap-2 mb-3">
+          <Badge level={n.level}>
+            {isFr ? 'Niveau' : 'Level'} {n.level === 'l1' ? '1' : n.level === 'l2' ? '2' : n.level === 'l3' ? '3' : '4'}
+          </Badge>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full {n.free ? 'bg-[rgba(127,177,71,0.15)] text-[var(--color-electric-green)]' : 'bg-[rgba(245,166,35,0.15)] text-[var(--color-gold)]'}">
+            {n.free ? (isFr ? 'Gratuit' : 'Free') : (isFr ? 'Payant' : 'Paid')}
+          </span>
+        </div>
+        <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mb-1">{n.title}</h3>
+        <p class="text-sm text-[var(--color-text-secondary)] mb-3">{n.desc}</p>
+        <div class="text-xs font-mono text-[var(--color-electric-green)] mb-3">{n.hours}</div>
+        <ul class="space-y-1">
+          {n.modules.map((m) => (
+            <li class="text-xs text-[var(--color-text-muted)]">• {m}</li>
+          ))}
+        </ul>
+      </Card>
+    ))}
+  </div>
+
+  <!-- Free vs Paid divider -->
+  <div class="flex items-center gap-4 mb-10 max-w-4xl mx-auto">
+    <div class="flex-1 h-px bg-[var(--color-electric-green)]/30"></div>
+    <span class="text-xs font-medium text-[var(--color-text-muted)] uppercase whitespace-nowrap">
+      {isFr ? 'Passage à la version payante' : 'Free → Paid upgrade'}
+    </span>
+    <div class="flex-1 h-px bg-[var(--color-gold)]/30"></div>
+  </div>
+
+  <!-- CTA -->
+  <div class="text-center">
+    <p class="text-[var(--color-text-secondary)] mb-6">
+      {isFr
+        ? 'Les deux premiers niveaux sont gratuits. Commencez dès aujourd\'hui.'
+        : 'The first two levels are free. Start today.'}
+    </p>
+    <Button variant="primary" size="lg" href={`/${lang}/formation/cursus-ia`}>
+      {isFr ? 'Explorer le cursus complet' : 'Explore full curriculum'}
+    </Button>
+  </div>
+</section>

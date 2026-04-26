@@ -1,0 +1,62 @@
+---
+// WhyDigitia — Stats + USPs section
+import Card from '../ui/Card.astro';
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = 'fr' } = Astro.props;
+const isFr = lang === 'fr';
+
+const stats = [
+  { value: '15+', label: isFr ? 'ans d\'expertise QHSE' : 'years QHSE expertise' },
+  { value: '100%', label: isFr ? 'adapté au contexte africain' : 'adapted to African context' },
+  { value: '72h', label: isFr ? 'de formation IA' : 'of AI training' },
+  { value: '24/7', label: isFr ? 'support & suivi' : 'support & monitoring' },
+];
+
+const usps = isFr ? [
+  { title: 'Double expertise', desc: 'QHSE + IA : une combinaison rare qui fait notre force.' },
+  { title: 'Stack souveraine', desc: 'n8n et Ollama sur vos serveurs — vos données restent chez vous.' },
+  { title: 'Pédagogie éprouvée', desc: 'Des formations conçues pour le contexte africain, accessibles offline.' },
+  { title: 'Accompagnement complet', desc: 'De l\'audit au déploiement, nous restons à vos côtés.' },
+] : [
+  { title: 'Dual expertise', desc: 'QHSE + AI: a rare combination that is our strength.' },
+  { title: 'Sovereign stack', desc: 'n8n and Ollama on your servers — your data stays with you.' },
+  { title: 'Proven pedagogy', desc: 'Training designed for the African context, accessible offline.' },
+  { title: 'End-to-end support', desc: 'From audit to deployment, we stay by your side.' },
+];
+---
+
+<section class="section">
+  <div class="section-divider mb-16"></div>
+
+  <div class="text-center mb-16">
+    <h2 class="text-[var(--color-text-primary)]">
+      {isFr ? 'Pourquoi choisir Digitia ?' : 'Why choose Digitia?'}
+    </h2>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+    {stats.map((stat) => (
+      <Card>
+        <div class="text-center">
+          <div class="text-3xl md:text-4xl font-bold text-[var(--color-electric-green)]">{stat.value}</div>
+          <div class="mt-2 text-sm text-[var(--color-text-muted)]">{stat.label}</div>
+        </div>
+      </Card>
+    ))}
+  </div>
+
+  <!-- USPs -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {usps.map((usp) => (
+      <Card>
+        <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mb-2">{usp.title}</h3>
+        <p class="text-[var(--color-text-secondary)]">{usp.desc}</p>
+      </Card>
+    ))}
+  </div>
+</section>

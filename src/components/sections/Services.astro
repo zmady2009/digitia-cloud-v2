@@ -1,0 +1,82 @@
+---
+// Services — 3 cards with icons
+import Card from '../ui/Card.astro';
+import Button from '../ui/Button.astro';
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = 'fr' } = Astro.props;
+const isFr = lang === 'fr';
+
+const services = [
+  {
+    icon: '🛡️',
+    title: isFr ? 'Conseil QHSE-IA' : 'QHSE-AI Consulting',
+    description: isFr
+      ? 'Modernisez vos processus qualité, sécurité et environnement grâce à l\'IA. Audit augmenté, documentation intelligente, veille réglementaire automatisée.'
+      : 'Modernize your quality, safety, and environmental processes with AI. Augmented audit, smart documentation, automated regulatory watch.',
+    href: `/${lang}/services/qhse-ia`,
+    features: isFr
+      ? ['Audit QHSE augmenté', 'Documentation intelligente', 'Veille réglementaire']
+      : ['AI-augmented audit', 'Smart documentation', 'Regulatory monitoring'],
+  },
+  {
+    icon: '⚡',
+    title: isFr ? 'Automatisation n8n' : 'n8n Automation',
+    description: isFr
+      ? 'Libérez du temps et réduisez les erreurs. Workflows sur mesure, intégration IA, déploiement sur votre infrastructure.'
+      : 'Free up time and reduce errors. Custom workflows, AI integration, deployment on your infrastructure.',
+    href: `/${lang}/services/automatisation`,
+    features: isFr
+      ? ['Workflows sur mesure', 'Intégration IA', 'Déploiement VPS']
+      : ['Custom workflows', 'AI integration', 'VPS deployment'],
+  },
+  {
+    icon: '🎓',
+    title: isFr ? 'Formation & Académie' : 'Training & Academy',
+    description: isFr
+      ? 'Du débutant à l\'architecte IA. Cursus complet de 72h, ateliers entreprises, certification.'
+      : 'From beginner to AI architect. Complete 72h curriculum, corporate workshops, certification.',
+    href: `/${lang}/formation/cursus-ia`,
+    features: isFr
+      ? ['4 niveaux progressifs', 'Ateliers pratiques', 'Certification']
+      : ['4 progressive levels', 'Hands-on workshops', 'Certification'],
+  },
+];
+---
+
+<section class="section">
+  <div class="text-center mb-16">
+    <h2 class="text-[var(--color-text-primary)]">
+      {isFr ? 'Nos services' : 'Our services'}
+    </h2>
+    <p class="mt-4 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
+      {isFr
+        ? 'Une offre complète pour vous accompagner de la stratégie à l\'exécution.'
+        : 'A complete offer to support you from strategy to execution.'}
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {services.map((service) => (
+      <Card padding="lg">
+        <div class="text-3xl mb-4">{service.icon}</div>
+        <h3 class="text-xl font-semibold text-[var(--color-text-primary)] mb-3">{service.title}</h3>
+        <p class="text-[var(--color-text-secondary)] mb-5 leading-relaxed">{service.description}</p>
+        <ul class="space-y-2 mb-6">
+          {service.features.map((f) => (
+            <li class="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
+              <span class="text-[var(--color-electric-green)] text-xs">◆</span>
+              {f}
+            </li>
+          ))}
+        </ul>
+        <Button variant="primary" href={service.href} size="sm">
+          {isFr ? 'En savoir plus' : 'Learn more'}
+        </Button>
+      </Card>
+    ))}
+  </div>
+</section>

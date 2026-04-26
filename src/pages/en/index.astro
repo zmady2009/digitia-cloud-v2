@@ -1,9 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Typography from '../../components/ui/Typography.astro';
-import Button from '../../components/ui/Button.astro';
-import Card from '../../components/ui/Card.astro';
-import Badge from '../../components/ui/Badge.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Services from '../../components/sections/Services.astro';
+import WhyDigitia from '../../components/sections/WhyDigitia.astro';
+import Process from '../../components/sections/Process.astro';
+import AcademyPreview from '../../components/sections/AcademyPreview.astro';
+import Pricing from '../../components/sections/Pricing.astro';
+import BlogPreview from '../../components/sections/BlogPreview.astro';
+import CTA from '../../components/sections/CTA.astro';
 ---
 
 <BaseLayout
@@ -11,64 +15,13 @@ import Badge from '../../components/ui/Badge.astro';
   description="AI services, n8n automation and training for professionals and businesses in francophone Africa."
   lang="en"
 >
-  <!-- ═══ HERO ═══ -->
-  <section class="section pt-32 pb-20 text-center">
-    <Badge variant="green">🚀 Launching 2026</Badge>
-
-    <div class="mt-6 max-w-4xl mx-auto">
-      <h1 class="text-[4rem] font-bold tracking-[-1.5px] leading-none text-[var(--color-text-primary)]">
-        AI for
-        <span class="text-[var(--color-electric-green)]"> your performance</span>
-      </h1>
-    </div>
-
-    <p class="mt-6 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto leading-relaxed">
-      QHSE-AI consulting, n8n automation, and training —
-      Digitia supports your digital transformation in Africa.
-    </p>
-
-    <div class="mt-10 flex items-center justify-center gap-4 flex-wrap">
-      <Button variant="primary" size="lg" href="/en/services/qhse-ia">
-        Discover our services
-      </Button>
-      <Button variant="ghost" size="lg" href="/en/formation/cursus-ia">
-        Explore courses
-      </Button>
-    </div>
-  </section>
-
-  <!-- ═══ ECOSYSTEM ═══ -->
-  <section class="section">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <Card padding="lg">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="text-2xl">🛡️</span>
-          <h3 class="text-[var(--color-text-primary)]">Professional Services</h3>
-        </div>
-        <p class="text-[var(--color-text-secondary)] mb-6">
-          QHSE expertise augmented by AI, business process automation with n8n,
-          tailored audit and consulting.
-        </p>
-        <Button variant="primary" href="/en/services/qhse-ia">View services</Button>
-      </Card>
-
-      <Card padding="lg">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="text-2xl">🎓</span>
-          <h3 class="text-[var(--color-text-primary)]">Academy & Training</h3>
-        </div>
-        <p class="text-[var(--color-text-secondary)] mb-6">
-          From beginner to AI architect — a complete 72h curriculum,
-          100% online, designed for the African context.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-6">
-          <Badge level="l1">Level 1 • Free</Badge>
-          <Badge level="l2">Level 2 • Free</Badge>
-          <Badge level="l3">Level 3 • Paid</Badge>
-          <Badge level="l4">Level 4 • Paid</Badge>
-        </div>
-        <Button variant="primary" href="/en/formation/cursus-ia">Explore curriculum</Button>
-      </Card>
-    </div>
-  </section>
+  <Hero lang="en" />
+  <Services lang="en" />
+  <WhyDigitia lang="en" />
+  <Process lang="en" type="services" />
+  <AcademyPreview lang="en" />
+  <Process lang="en" type="training" />
+  <Pricing lang="en" />
+  <BlogPreview lang="en" />
+  <CTA lang="en" />
 </BaseLayout>

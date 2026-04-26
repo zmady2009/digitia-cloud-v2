@@ -1,0 +1,96 @@
+---
+// Pricing — Double grid: Professional Services + Training
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = 'fr' } = Astro.props;
+const isFr = lang === 'fr';
+
+const servicePlans = isFr ? [
+  { name: 'Consultation', price: '25 000 - 50 000 FCFA', desc: 'Première consultation pour évaluer vos besoins et opportunités IA.' },
+  { name: 'Audit QHSE-IA', price: '100 000 - 300 000 FCFA', desc: 'Analyse approfondie de vos processus QHSE avec recommandations IA.' },
+  { name: 'Automatisation', price: '200 000 - 800 000 FCFA', desc: 'Création de workflows n8n sur mesure pour automatiser vos processus.' },
+] : [
+  { name: 'Consultation', price: '€40 - €80', desc: 'Initial consultation to assess your AI needs and opportunities.' },
+  { name: 'QHSE-AI Audit', price: '€150 - €460', desc: 'In-depth analysis of your QHSE processes with AI recommendations.' },
+  { name: 'Automation', price: '€300 - €1,200', desc: 'Custom n8n workflows to automate your business processes.' },
+];
+
+const trainingPlans = isFr ? [
+  { name: 'Niveaux 1 & 2', price: 'Gratuit', desc: 'Découverte et Fondations — 12h de contenu.', highlight: false },
+  { name: 'Praticien IA', price: '45 000 FCFA', desc: 'Niveau 3 — Écosystèmes avancés, 25h.', highlight: false },
+  { name: 'Architecte IA', price: '75 000 FCFA', desc: 'Niveau 4 — n8n, agents, IA locale, 35h.', highlight: true },
+  { name: 'Bundle Complet', price: '100 000 FCFA', desc: 'Praticien + Architecte — 60h, meilleur rapport qualité/prix.', highlight: false },
+] : [
+  { name: 'Levels 1 & 2', price: 'Free', desc: 'Discovery & Foundations — 12h of content.', highlight: false },
+  { name: 'AI Practitioner', price: '€69', desc: 'Level 3 — Advanced ecosystems, 25h.', highlight: false },
+  { name: 'AI Architect', price: '€115', desc: 'Level 4 — n8n, agents, local AI, 35h.', highlight: true },
+  { name: 'Complete Bundle', price: '€153', desc: 'Practitioner + Architect — 60h, best value.', highlight: false },
+];
+---
+
+<section class="section">
+  <div class="section-divider mb-16"></div>
+
+  <div class="text-center mb-16">
+    <h2 class="text-[var(--color-text-primary)]">
+      {isFr ? 'Nos tarifs' : 'Pricing'}
+    </h2>
+    <p class="mt-4 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
+      {isFr
+        ? 'Des prix transparents, adaptés au marché africain.'
+        : 'Transparent pricing, adapted to the African market.'}
+    </p>
+  </div>
+
+  <!-- Professional Services -->
+  <h3 class="text-center text-xl font-semibold text-[var(--color-text-primary)] mb-8">
+    🛡️ {isFr ? 'Services Professionnels' : 'Professional Services'}
+  </h3>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+    {servicePlans.map((plan) => (
+      <Card padding="lg">
+        <div class="text-center">
+          <h4 class="text-lg font-semibold text-[var(--color-text-primary)] mb-3">{plan.name}</h4>
+          <div class="text-2xl font-bold text-[var(--color-electric-green)] mb-4">{plan.price}</div>
+          <p class="text-sm text-[var(--color-text-secondary)] mb-6">{plan.desc}</p>
+          <Button variant="primary" size="sm" href={`/${lang}/contact`}>
+            {isFr ? 'Demander un devis' : 'Request a quote'}
+          </Button>
+        </div>
+      </Card>
+    ))}
+  </div>
+
+  <!-- Training -->
+  <h3 class="text-center text-xl font-semibold text-[var(--color-text-primary)] mb-8">
+    🎓 {isFr ? 'Formation — Cursus IA' : 'Training — AI Curriculum'}
+  </h3>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    {trainingPlans.map((plan) => (
+      <Card padding="lg">
+        <div class="text-center">
+          {plan.highlight && (
+            <div class="mb-2">
+              <Badge variant="gold">{isFr ? 'Recommandé' : 'Recommended'}</Badge>
+            </div>
+          )}
+          <h4 class="text-lg font-semibold text-[var(--color-text-primary)] mb-3">{plan.name}</h4>
+          <div class="text-2xl font-bold text-[var(--color-electric-green)] mb-4">{plan.price}</div>
+          <p class="text-sm text-[var(--color-text-secondary)] mb-6">{plan.desc}</p>
+          <Button variant={plan.highlight ? 'primary' : 'ghost'} size="sm" href={`/${lang}/formation/cursus-ia`}>
+            {isFr ? 'Commencer' : 'Start'}
+          </Button>
+        </div>
+      </Card>
+    ))}
+  </div>
+  <p class="text-center text-sm text-[var(--color-text-muted)]">
+    {isFr ? 'Paiement en 3× disponible. Certificat officiel : 5 000 FCFA (optionnel).' : 'Payment in 3 installments available. Official certificate: €8 (optional).'}
+  </p>
+</section>

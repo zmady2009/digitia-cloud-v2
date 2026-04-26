@@ -1,9 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Typography from '../../components/ui/Typography.astro';
-import Button from '../../components/ui/Button.astro';
-import Card from '../../components/ui/Card.astro';
-import Badge from '../../components/ui/Badge.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Services from '../../components/sections/Services.astro';
+import WhyDigitia from '../../components/sections/WhyDigitia.astro';
+import Process from '../../components/sections/Process.astro';
+import AcademyPreview from '../../components/sections/AcademyPreview.astro';
+import Pricing from '../../components/sections/Pricing.astro';
+import BlogPreview from '../../components/sections/BlogPreview.astro';
+import CTA from '../../components/sections/CTA.astro';
 ---
 
 <BaseLayout
@@ -11,112 +15,13 @@ import Badge from '../../components/ui/Badge.astro';
   description="Services IA, automatisation n8n et formations pour les professionnels et entreprises en Afrique francophone."
   lang="fr"
 >
-  <!-- ═══ HERO ═══ -->
-  <section class="section pt-32 pb-20 text-center">
-    <Badge variant="green">🚀 Lancement 2026</Badge>
-
-    <div class="mt-6 max-w-4xl mx-auto">
-      <h1 class="text-[4rem] font-bold tracking-[-1.5px] leading-none text-[var(--color-text-primary)]">
-        L'IA au service de
-        <span class="text-[var(--color-electric-green)]"> votre performance</span>
-      </h1>
-    </div>
-
-    <p class="mt-6 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto leading-relaxed">
-      Conseil QHSE-IA, automatisation avec n8n, et formations —
-      Digitia vous accompagne dans votre transformation digitale.
-    </p>
-
-    <div class="mt-10 flex items-center justify-center gap-4 flex-wrap">
-      <Button variant="primary" size="lg" href="/fr/services/qhse-ia">
-        Découvrir nos services
-      </Button>
-      <Button variant="ghost" size="lg" href="/fr/formation/cursus-ia">
-        Explorer les formations
-      </Button>
-    </div>
-  </section>
-
-  <!-- ═══ ECOSYSTEM ═══ -->
-  <section class="section">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Services Pro -->
-      <Card padding="lg">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="text-2xl">🛡️</span>
-          <h3 class="text-[var(--color-text-primary)]">Services Professionnels</h3>
-        </div>
-        <p class="text-[var(--color-text-secondary)] mb-6">
-          Expertise QHSE augmentée par l'IA, automatisation de vos processus métier avec n8n,
-          audit et accompagnement sur mesure.
-        </p>
-        <ul class="space-y-2 mb-6">
-          <li class="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
-            <span class="text-[var(--color-electric-green)]">→</span> Conseil QHSE-IA
-          </li>
-          <li class="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
-            <span class="text-[var(--color-electric-green)]">→</span> Automatisation n8n
-          </li>
-          <li class="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
-            <span class="text-[var(--color-electric-green)]">→</span> Audit & Diagnostic
-          </li>
-        </ul>
-        <Button variant="primary" href="/fr/services/qhse-ia">Voir les services</Button>
-      </Card>
-
-      <!-- Académie -->
-      <Card padding="lg">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="text-2xl">🎓</span>
-          <h3 class="text-[var(--color-text-primary)]">Académie & Formation</h3>
-        </div>
-        <p class="text-[var(--color-text-secondary)] mb-6">
-          Du débutant à l'architecte IA — un cursus complet de 72h, 100% en ligne,
-          adapté au contexte africain.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-6">
-          <Badge level="l1">Niveau 1 • Gratuit</Badge>
-          <Badge level="l2">Niveau 2 • Gratuit</Badge>
-          <Badge level="l3">Niveau 3 • Payant</Badge>
-          <Badge level="l4">Niveau 4 • Payant</Badge>
-        </div>
-        <Button variant="primary" href="/fr/formation/cursus-ia">Explorer le cursus</Button>
-      </Card>
-    </div>
-  </section>
-
-  <!-- ═══ DESIGN SYSTEM TEST ═══ -->
-  <section class="section">
-    <div class="section-divider mb-16"></div>
-    <Typography variant="h2" color="primary" class="text-center mb-4">
-      Design System — Volt ✓
-    </Typography>
-    <Typography variant="body-lg" class="text-center mb-12">
-      Tous les composants du design system sont fonctionnels.
-    </Typography>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <Card>
-        <Typography variant="h3" color="primary" class="mb-2">Volt Card</Typography>
-        <Typography variant="body">
-          Cartes avec élévation par luminance. Fond slate, bordure subtile, hover vert électrique.
-        </Typography>
-      </Card>
-      <Card>
-        <Typography variant="h3" color="primary" class="mb-2">CTA Vert</Typography>
-        <Typography variant="body" class="mb-4">
-          Signature distinctive — le vert électrique comme couleur d'action primaire.
-        </Typography>
-        <Button variant="primary" size="sm">Action</Button>
-      </Card>
-      <Card>
-        <Typography variant="h3" color="primary" class="mb-2">Badges</Typography>
-        <div class="flex flex-wrap gap-2">
-          <Badge variant="green">Gratuit</Badge>
-          <Badge variant="blue">Pro</Badge>
-          <Badge variant="gold">Premium</Badge>
-        </div>
-      </Card>
-    </div>
-  </section>
+  <Hero lang="fr" />
+  <Services lang="fr" />
+  <WhyDigitia lang="fr" />
+  <Process lang="fr" type="services" />
+  <AcademyPreview lang="fr" />
+  <Process lang="fr" type="training" />
+  <Pricing lang="fr" />
+  <BlogPreview lang="fr" />
+  <CTA lang="fr" />
 </BaseLayout>

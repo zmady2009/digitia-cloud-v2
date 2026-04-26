@@ -1,0 +1,62 @@
+---
+// BlogPreview — 3 latest articles placeholder
+import Card from '../ui/Card.astro';
+import Button from '../ui/Button.astro';
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = 'fr' } = Astro.props;
+const isFr = lang === 'fr';
+
+const articles = [
+  {
+    title: isFr ? 'IA et QHSE : le duo gagnant pour les PME africaines' : 'AI & QHSE: the winning duo for African SMEs',
+    excerpt: isFr
+      ? 'Comment l\'intelligence artificielle transforme les pratiques qualité, sécurité et environnement dans les entreprises africaines.'
+      : 'How artificial intelligence is transforming quality, safety and environmental practices in African businesses.',
+    date: isFr ? 'À venir' : 'Coming soon',
+  },
+  {
+    title: isFr ? 'Automatiser ses emails avec n8n : guide complet' : 'Automating emails with n8n: complete guide',
+    excerpt: isFr
+      ? 'Découvrez comment libérer 5 heures par semaine en automatisant votre gestion d\'emails avec n8n.'
+      : 'Discover how to free up 5 hours per week by automating your email management with n8n.',
+    date: isFr ? 'À venir' : 'Coming soon',
+  },
+  {
+    title: isFr ? 'Ollama : faites tourner ChatGPT sur votre PC sans Internet' : 'Ollama: run ChatGPT on your PC without Internet',
+    excerpt: isFr
+      ? 'L\'IA locale et souveraine — pourquoi c\'est l\'avenir pour les professionnels africains.'
+      : 'Local and sovereign AI — why it\'s the future for African professionals.',
+    date: isFr ? 'À venir' : 'Coming soon',
+  },
+];
+---
+
+<section class="section">
+  <div class="section-divider mb-16"></div>
+
+  <div class="text-center mb-16">
+    <h2 class="text-[var(--color-text-primary)]">
+      {isFr ? 'Derniers articles' : 'Latest articles'}
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+    {articles.map((article) => (
+      <Card>
+        <span class="text-xs text-[var(--color-text-muted)]">{article.date}</span>
+        <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mt-2 mb-2">{article.title}</h3>
+        <p class="text-sm text-[var(--color-text-secondary)]">{article.excerpt}</p>
+      </Card>
+    ))}
+  </div>
+
+  <div class="text-center">
+    <Button variant="ghost" href={`/${lang}/blog`}>
+      {isFr ? 'Voir tous les articles' : 'View all articles'}
+    </Button>
+  </div>
+</section>

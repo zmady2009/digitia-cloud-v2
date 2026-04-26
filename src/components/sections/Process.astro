@@ -1,0 +1,65 @@
+---
+// Process — 4 steps visual timeline
+export interface Props {
+  lang?: string;
+  type?: 'services' | 'training';
+}
+
+const { lang = 'fr', type = 'services' } = Astro.props;
+const isFr = lang === 'fr';
+
+const serviceSteps = isFr ? [
+  { step: '①', title: 'Audit', desc: 'Analyse de vos processus et identification des opportunités IA.' },
+  { step: '②', title: 'Stratégie', desc: 'Plan d\'action personnalisé avec les outils les plus adaptés.' },
+  { step: '③', title: 'Déploiement', desc: 'Mise en place des solutions et formation de vos équipes.' },
+  { step: '④', title: 'Suivi', desc: 'Accompagnement continu et optimisation de vos automatisations.' },
+] : [
+  { step: '①', title: 'Audit', desc: 'Process analysis and AI opportunity identification.' },
+  { step: '②', title: 'Strategy', desc: 'Custom action plan with the most suitable tools.' },
+  { step: '③', title: 'Deployment', desc: 'Implementation of solutions and team training.' },
+  { step: '④', title: 'Monitoring', desc: 'Continuous support and automation optimization.' },
+];
+
+const trainingSteps = isFr ? [
+  { step: '①', title: 'Inscription', desc: 'Choisissez votre niveau et commencez gratuitement.' },
+  { step: '②', title: 'Apprentissage', desc: 'Modules en microlearning, accessibles offline.' },
+  { step: '③', title: 'Pratique', desc: 'Un livrable concret par module, pas de théorie vide.' },
+  { step: '④', title: 'Certification', desc: 'Badge officiel OpenAcademie, partageable sur LinkedIn.' },
+] : [
+  { step: '①', title: 'Enroll', desc: 'Choose your level and start for free.' },
+  { step: '②', title: 'Learn', desc: 'Microlearning modules, accessible offline.' },
+  { step: '③', title: 'Practice', desc: 'One concrete deliverable per module, no empty theory.' },
+  { step: '④', title: 'Certify', desc: 'Official OpenAcademie badge, shareable on LinkedIn.' },
+];
+
+const steps = type === 'training' ? trainingSteps : serviceSteps;
+const title = type === 'services'
+  ? (isFr ? 'Comment nous travaillons' : 'How we work')
+  : (isFr ? 'Votre parcours d\'apprentissage' : 'Your learning journey');
+---
+
+<section class="section">
+  <div class="section-divider mb-16"></div>
+
+  <div class="text-center mb-16">
+    <h2 class="text-[var(--color-text-primary)]">{title}</h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    {steps.map((s, i) => (
+      <div class="relative">
+        <div class="volt-card text-center p-8">
+          <div class="text-3xl mb-4">{s.step}</div>
+          <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mb-2">{s.title}</h3>
+          <p class="text-sm text-[var(--color-text-secondary)]">{s.desc}</p>
+        </div>
+        {/* Connector arrow (desktop) */}
+        {i < steps.length - 1 && (
+          <div class="hidden md:block absolute top-1/2 -right-4 translate-x-1/2 -translate-y-1/2 text-[var(--color-electric-green)] text-xl z-10">
+            →
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+</section>
