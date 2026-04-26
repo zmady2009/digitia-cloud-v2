@@ -51,8 +51,12 @@ import Button from '../../components/ui/Button.astro';
   const status = document.getElementById('form-status');
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    status!.className = 'text-sm text-[var(--color-text-secondary)]';
-    status!.textContent = 'Sending...';
+    status!.className = 'block mt-4 p-4 rounded-lg bg-[rgba(245,166,35,0.1)] border border-[var(--color-gold)] text-sm text-[var(--color-gold)]';
+    status!.textContent = '⏳ Sending...';
+
+    const btn = form?.querySelector('button[type="submit"]') as HTMLButtonElement;
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+
     const data = {
       name: (document.getElementById('name') as HTMLInputElement).value,
       email: (document.getElementById('email') as HTMLInputElement).value,
@@ -60,11 +64,19 @@ import Button from '../../components/ui/Button.astro';
     };
     try {
       const res = await fetch('https://n8n.digitia.cloud/webhook/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      if (res.ok) window.location.href = '/en/thank-you';
-      else { status!.className = 'text-sm text-[#E94560]'; status!.textContent = 'Error. Please try again or email contact@digitia.cloud.'; }
+      if (res.ok) {
+        status!.className = 'block mt-4 p-4 rounded-lg bg-[rgba(127,177,71,0.1)] border border-[var(--color-electric-green)] text-sm text-[var(--color-electric-green)]';
+        status!.textContent = '✅ Message sent! Redirecting...';
+        setTimeout(() => { window.location.href = '/en/thank-you'; }, 800);
+      } else {
+        status!.className = 'block mt-4 p-4 rounded-lg bg-[rgba(233,69,96,0.1)] border border-[#E94560] text-sm text-[#E94560]';
+        status!.textContent = '❌ Server error. Please try again or email contact@digitia.cloud.';
+        if (btn) { btn.disabled = false; btn.textContent = 'Send message'; }
+      }
     } catch {
-      status!.className = 'text-sm text-[#E94560]';
-      status!.textContent = 'Network error. Please check your connection and try again.';
+      status!.className = 'block mt-4 p-4 rounded-lg bg-[rgba(233,69,96,0.1)] border border-[#E94560] text-sm text-[#E94560]';
+      status!.textContent = '❌ Network error. Please check your connection and try again.';
+      if (btn) { btn.disabled = false; btn.textContent = 'Send message'; }
     }
   });
 </script>

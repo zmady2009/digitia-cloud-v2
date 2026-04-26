@@ -1,0 +1,86 @@
+# ============================================================
+# DIGITIA.CLOUD - Configuration Apache hybride
+# Astro (statique) + WordPress (wp-admin conservé)
+# ============================================================
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# === SECURITY HEADERS ===
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    
+    # Cache des assets statiques (30 jours)
+    <FilesMatch "\.(css|js|woff2|png|jpg|webp|svg|ico)$">
+        Header set Cache-Control "public, max-age=2592000, immutable"
+    </FilesMatch>
+    
+    # Cache HTML court (1 heure)
+    <FilesMatch "\.(html)$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
+</IfModule>
+
+# === GZIP COMPRESSION ===
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# === WORDPRESS ADMIN (conservé pour la transition) ===
+# Tout ce qui commence par /wp-admin ou /wp-login passe par WordPress
+RewriteRule ^wp-(admin|login|content|includes|cron|json)(.*) - [L]
+
+# === FICHIERS STATIQUES (priorité) ===
+# Si le fichier existe, le servir directement
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# === REDIRECTIONS WORDPRESS → ASTRO ===
+# Anciennes URLs WordPress → nouvelles URLs Astro
+
+# Pages standards (sans trailing slash → avec trailing slash)
+RewriteRule ^accueil$ /fr/ [R=301,L]
+RewriteRule ^services$ /fr/services/ [R=301,L]
+RewriteRule ^contact$ /fr/contact/ [R=301,L]
+RewriteRule ^a-propos$ /fr/a-propos/ [R=301,L]
+RewriteRule ^blog$ /fr/blog/ [R=301,L]
+
+# Formation
+RewriteRule ^formation/?$ /fr/formation/cursus-ia/ [R=301,L]
+RewriteRule ^formation-ia/?$ /fr/formation/cursus-ia/ [R=301,L]
+RewriteRule ^cursus-ia/?$ /fr/formation/cursus-ia/ [R=301,L]
+
+# Services spécifiques
+RewriteRule ^qhse-ia/?$ /fr/services/qhse-ia/ [R=301,L]
+RewriteRule ^automatisation/?$ /fr/services/automatisation/ [R=301,L]
+
+# === REDIRECTION PAR DÉFAUT : WordPress → Accueil Astro ===
+# Tout ce qui n'est pas trouvé comme fichier statique
+# et qui n'est pas /wp-* va vers l'index.html Astro
+RewriteRule ^(?!fr/|en/|_astro/|sitemap|rss|robots|wp-).* /fr/ [R=301,L]
+
+# === BLOG POSTS (URLs WordPress → Astro si nécessaire) ===
+# Les slugs de blog sont déjà en /fr/blog/[slug]/, donc normalement OK
+
+</IfModule>
+
+# === BLOCK XML-RPC (sécurité) ===
+<Files xmlrpc.php>
+    Require all denied
+</Files>
+
+# === PROTECT WP-CONFIG ===
+<Files wp-config.php>
+    Require all denied
+</Files>
+
+# === CUSTOM ERROR PAGES ===
+ErrorDocument 404 /404.html
+
+# === DISABLE DIRECTORY LISTING ===
+Options -Indexes

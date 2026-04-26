@@ -84,8 +84,11 @@ import Button from '../../components/ui/Button.astro';
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    status!.className = 'text-sm text-[var(--color-text-secondary)]';
-    status!.textContent = 'Envoi en cours...';
+    status!.className = 'block mt-4 p-4 rounded-lg bg-[rgba(245,166,35,0.1)] border border-[var(--color-gold)] text-sm text-[var(--color-gold)]';
+    status!.textContent = '⏳ Envoi en cours...';
+
+    const btn = form?.querySelector('button[type="submit"]') as HTMLButtonElement;
+    if (btn) { btn.disabled = true; btn.textContent = 'Envoi...'; }
 
     const data = {
       name: (document.getElementById('name') as HTMLInputElement).value,
@@ -103,14 +106,18 @@ import Button from '../../components/ui/Button.astro';
       });
 
       if (res.ok) {
-        window.location.href = '/fr/merci';
+        status!.className = 'block mt-4 p-4 rounded-lg bg-[rgba(127,177,71,0.1)] border border-[var(--color-electric-green)] text-sm text-[var(--color-electric-green)]';
+        status!.textContent = '✅ Message envoyé ! Redirection...';
+        setTimeout(() => { window.location.href = '/fr/merci'; }, 800);
       } else {
-        status!.className = 'text-sm text-[#E94560]';
-        status!.textContent = 'Erreur. Veuillez réessayer ou nous écrire à contact@digitia.cloud.';
+        status!.className = 'block mt-4 p-4 rounded-lg bg-[rgba(233,69,96,0.1)] border border-[#E94560] text-sm text-[#E94560]';
+        status!.textContent = '❌ Erreur serveur. Veuillez réessayer ou nous écrire à contact@digitia.cloud.';
+        if (btn) { btn.disabled = false; btn.textContent = 'Envoyer le message'; }
       }
     } catch {
-      status!.className = 'text-sm text-[#E94560]';
-      status!.textContent = 'Erreur réseau. Veuillez vérifier votre connexion et réessayer.';
+      status!.className = 'block mt-4 p-4 rounded-lg bg-[rgba(233,69,96,0.1)] border border-[#E94560] text-sm text-[#E94560]';
+      status!.textContent = '❌ Erreur réseau. Veuillez vérifier votre connexion et réessayer.';
+      if (btn) { btn.disabled = false; btn.textContent = 'Envoyer le message'; }
     }
   });
 </script>
