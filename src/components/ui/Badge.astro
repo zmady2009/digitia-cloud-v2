@@ -1,0 +1,40 @@
+---
+export interface Props {
+  variant?: 'green' | 'blue' | 'gold' | 'default';
+  level?: 'l1' | 'l2' | 'l3' | 'l4';
+  class?: string;
+}
+
+const {
+  variant = 'default',
+  level,
+  class: className = '',
+} = Astro.props;
+
+type VariantKey = 'green' | 'blue' | 'gold' | 'default';
+
+const variantStyles: Record<VariantKey, string> = {
+  green: 'bg-[rgba(127,177,71,0.15)] text-[#7FB147]',
+  blue: 'bg-[rgba(19,59,139,0.2)] text-[#4A90D9]',
+  gold: 'bg-[rgba(245,166,35,0.2)] text-[#F5A623]',
+  default: 'bg-[rgba(255,255,255,0.06)] text-[var(--color-text-secondary)]',
+};
+
+// Override variant if level is provided
+const levelVariant = level ? ({
+  l1: 'green',
+  l2: 'green',
+  l3: 'blue',
+  l4: 'gold',
+}[level] as VariantKey) : variant;
+
+const classes = [
+  'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold',
+  variantStyles[levelVariant],
+  className,
+].filter(Boolean).join(' ');
+---
+
+<span class={classes}>
+  <slot />
+</span>

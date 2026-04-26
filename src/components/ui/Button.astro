@@ -1,0 +1,42 @@
+---
+export interface Props {
+  variant?: 'primary' | 'ghost' | 'link';
+  href?: string;
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit';
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  href,
+  size = 'md',
+  type = 'button',
+  class: className = '',
+} = Astro.props;
+
+const baseClasses = 'volt-btn';
+const variantClasses = {
+  primary: 'volt-btn-primary',
+  ghost: 'volt-btn-ghost',
+  link: 'text-[var(--color-digitia-blue)] hover:text-[var(--color-electric-green)] bg-transparent p-0 font-semibold',
+}[variant];
+
+const sizeClasses = {
+  sm: 'text-sm px-4 py-2',
+  md: 'text-base px-8 py-3.5',
+  lg: 'text-lg px-10 py-4',
+}[size];
+
+const classes = `${baseClasses} ${variantClasses} ${sizeClasses} ${className}`.trim();
+---
+
+{href ? (
+  <a href={href} class={classes}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes}>
+    <slot />
+  </button>
+)}

@@ -1,0 +1,49 @@
+---
+// Header — Sticky dark navigation
+export interface Props {
+  lang?: string;
+}
+
+const { lang = 'fr' } = Astro.props;
+
+const navLinks = [
+  { href: `/${lang}/services/qhse-ia`, label: 'Services' },
+  { href: `/${lang}/formation/cursus-ia`, label: 'Formation' },
+  { href: `/${lang}/a-propos`, label: 'À propos' },
+  { href: `/${lang}/blog`, label: 'Blog' },
+  { href: `/${lang}/contact`, label: 'Contact' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-[var(--color-deep-blue)]/80 backdrop-blur-lg border-b border-[rgba(51,65,85,0.4)]">
+  <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a href={`/${lang}`} class="flex items-center gap-2.5 no-underline group">
+      <span class="text-xl font-bold text-[var(--color-text-primary)] tracking-tight">
+        Digitia<span class="text-[var(--color-electric-green)]">.</span>
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-8">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <!-- CTA + Lang Switcher -->
+    <div class="hidden md:flex items-center gap-3">
+      <a href={lang === 'fr' ? '/en' : '/fr'} class="text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-electric-green)] transition-colors uppercase px-2 py-1">
+        {lang === 'fr' ? 'EN' : 'FR'}
+      </a>
+      <a href={`/${lang}/contact`} class="volt-btn volt-btn-primary text-sm !px-5 !py-2.5">
+        Nous contacter
+      </a>
+    </div>
+  </nav>
+</header>

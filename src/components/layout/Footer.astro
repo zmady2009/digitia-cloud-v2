@@ -1,0 +1,63 @@
+---
+export interface Props {
+  lang?: string;
+}
+
+const { lang = 'fr' } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-[rgba(51,65,85,0.4)] bg-[var(--color-deep-blue)]">
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <a href={`/${lang}`} class="text-xl font-bold text-[var(--color-text-primary)] tracking-tight no-underline">
+          Digitia<span class="text-[var(--color-electric-green)]">.</span>
+        </a>
+        <p class="text-sm text-[var(--color-text-muted)] mt-3 leading-relaxed">
+          Services IA, automatisation & formations pour l'Afrique.
+        </p>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="text-sm font-semibold text-[var(--color-text-primary)] mb-4 uppercase tracking-wider">Services</h4>
+        <ul class="space-y-2.5">
+          <li><a href={`/${lang}/services/qhse-ia`} class="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-electric-green)] transition-colors">Conseil QHSE-IA</a></li>
+          <li><a href={`/${lang}/services/automatisation`} class="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-electric-green)] transition-colors">Automatisation</a></li>
+        </ul>
+      </div>
+
+      <!-- Formation -->
+      <div>
+        <h4 class="text-sm font-semibold text-[var(--color-text-primary)] mb-4 uppercase tracking-wider">Formation</h4>
+        <ul class="space-y-2.5">
+          <li><a href={`/${lang}/formation/cursus-ia`} class="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-electric-green)] transition-colors">Cursus IA</a></li>
+          <li><a href={`/${lang}/formation/entreprises`} class="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-electric-green)] transition-colors">Entreprises</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-sm font-semibold text-[var(--color-text-primary)] mb-4 uppercase tracking-wider">Contact</h4>
+        <ul class="space-y-2.5">
+          <li><a href={`/${lang}/contact`} class="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-electric-green)] transition-colors">Nous écrire</a></li>
+          <li><a href={`/${lang}/a-propos`} class="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-electric-green)] transition-colors">À propos</a></li>
+          <li><a href={`/${lang}/blog`} class="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-electric-green)] transition-colors">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="section-divider my-8"></div>
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-[var(--color-text-muted)]">
+        © {currentYear} Digitia Solutions. Tous droits réservés.
+      </p>
+      <div class="flex items-center gap-6">
+        <a href={`/${lang}/mentions-legales`} class="text-xs text-[var(--color-text-muted)] hover:text-[var(--color-electric-green)] transition-colors">Mentions légales</a>
+      </div>
+    </div>
+  </div>
+</footer>

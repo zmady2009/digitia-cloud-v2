@@ -1,0 +1,24 @@
+---
+export interface Props {
+  glow?: boolean;
+  padding?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const {
+  glow = true,
+  padding = 'md',
+  class: className = '',
+} = Astro.props;
+
+const paddingMap = { sm: 'p-4', md: 'p-7', lg: 'p-10' };
+const classes = [
+  'volt-card',
+  paddingMap[padding],
+  className,
+].filter(Boolean).join(' ');
+---
+
+<div class={classes}>
+  <slot />
+</div>

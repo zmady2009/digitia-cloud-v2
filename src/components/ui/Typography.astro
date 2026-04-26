@@ -1,0 +1,38 @@
+---
+export interface Props {
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'span';
+  variant?: 'hero' | 'h1' | 'h2' | 'h3' | 'body-lg' | 'body' | 'caption' | 'code';
+  class?: string;
+  color?: 'primary' | 'secondary' | 'muted';
+}
+
+const {
+  as: Tag = 'p',
+  variant = 'body',
+  class: className = '',
+  color = 'secondary',
+} = Astro.props;
+
+const colorMap = {
+  primary: 'text-[var(--color-text-primary)]',
+  secondary: 'text-[var(--color-text-secondary)]',
+  muted: 'text-[var(--color-text-muted)]',
+};
+
+const variantMap = {
+  hero: 'text-[4rem] font-bold tracking-[-1.5px] leading-none',
+  h1: 'text-[3rem] font-semibold tracking-[-1px] leading-tight',
+  h2: 'text-[2.25rem] font-semibold tracking-[-0.5px] leading-tight',
+  h3: 'text-[1.5rem] font-medium leading-snug',
+  'body-lg': 'text-lg leading-relaxed',
+  body: 'text-base leading-relaxed',
+  caption: 'text-sm font-medium tracking-[0.2px]',
+  code: 'font-mono text-sm',
+};
+
+const classes = `${variantMap[variant]} ${colorMap[color]} ${className}`.trim();
+---
+
+<Tag class={classes}>
+  <slot />
+</Tag>
