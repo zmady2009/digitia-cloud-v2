@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import Card from '../../../components/ui/Card.astro';
+---
+
+<PageLayout
+  title="Formation Entreprises"
+  description="Formez vos équipes à l'IA avec des ateliers adaptés à votre secteur d'activité."
+  lang="fr"
+>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">Atelier Découverte (1 jour)</h3>
+      <p class="text-[var(--color-text-secondary)]">Initiez vos équipes aux fondamentaux de l'IA générative avec des cas pratiques métier.</p>
+    </Card>
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">Parcours sur mesure</h3>
+      <p class="text-[var(--color-text-secondary)]">Programme adapté à vos besoins : QHSE, RH, finance, communication.</p>
+    </Card>
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">Coaching continu</h3>
+      <p class="text-[var(--color-text-secondary)]">Suivi post-formation et accompagnement dans l'adoption des outils IA.</p>
+    </Card>
+  </div>
+</PageLayout>

@@ -1,0 +1,29 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import Card from '../../../components/ui/Card.astro';
+---
+
+<PageLayout
+  title="n8n Automation"
+  description="Free up time and reduce errors by automating your business processes with n8n."
+  lang="en"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">Custom Workflows</h3>
+      <p class="text-[var(--color-text-secondary)]">Automate your emails, reports, data entry and recurring processes.</p>
+    </Card>
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">AI Integration</h3>
+      <p class="text-[var(--color-text-secondary)]">Connect your n8n workflows to AI models for intelligent automation.</p>
+    </Card>
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">VPS Deployment</h3>
+      <p class="text-[var(--color-text-secondary)]">Self-hosted n8n on your infrastructure — sovereign data, controlled costs.</p>
+    </Card>
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">Support & Maintenance</h3>
+      <p class="text-[var(--color-text-secondary)]">Continuous support to evolve your automations.</p>
+    </Card>
+  </div>
+</PageLayout>

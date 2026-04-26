@@ -1,17 +1,21 @@
 ---
-// Header — Sticky dark navigation
+// Header — Sticky dark navigation + mobile menu
+import MobileMenu from './MobileMenu.astro';
+
 export interface Props {
   lang?: string;
 }
 
 const { lang = 'fr' } = Astro.props;
 
+const isFr = lang === 'fr';
+
 const navLinks = [
-  { href: `/${lang}/services/qhse-ia`, label: 'Services' },
-  { href: `/${lang}/formation/cursus-ia`, label: 'Formation' },
-  { href: `/${lang}/a-propos`, label: 'À propos' },
+  { href: `/${lang}/services/qhse-ia`, label: isFr ? 'Services' : 'Services' },
+  { href: `/${lang}/formation/cursus-ia`, label: isFr ? 'Formation' : 'Training' },
+  { href: `/${lang}/a-propos`, label: isFr ? 'À propos' : 'About' },
   { href: `/${lang}/blog`, label: 'Blog' },
-  { href: `/${lang}/contact`, label: 'Contact' },
+  { href: `/${lang}/contact`, label: isFr ? 'Contact' : 'Contact' },
 ];
 ---
 
@@ -36,14 +40,28 @@ const navLinks = [
       ))}
     </div>
 
-    <!-- CTA + Lang Switcher -->
+    <!-- CTA + Lang Switcher (desktop) -->
     <div class="hidden md:flex items-center gap-3">
       <a href={lang === 'fr' ? '/en' : '/fr'} class="text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-electric-green)] transition-colors uppercase px-2 py-1">
         {lang === 'fr' ? 'EN' : 'FR'}
       </a>
       <a href={`/${lang}/contact`} class="volt-btn volt-btn-primary text-sm !px-5 !py-2.5">
-        Nous contacter
+        {isFr ? 'Nous contacter' : 'Contact us'}
       </a>
     </div>
+
+    <!-- Hamburger (mobile) -->
+    <button
+      id="menu-toggle"
+      class="md:hidden p-2 rounded-lg hover:bg-[rgba(255,255,255,0.06)] transition-colors"
+      aria-label="Menu"
+    >
+      <svg id="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-primary)" stroke-width="2" stroke-linecap="round">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
   </nav>
 </header>
+
+<!-- Mobile Menu Panel -->
+<MobileMenu lang={lang} />

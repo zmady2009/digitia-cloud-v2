@@ -1,0 +1,33 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Contact"
+  description="Une question ? Un projet ? Contactez-nous."
+  lang="fr"
+>
+  <div class="max-w-2xl mx-auto">
+    <div class="volt-card p-8">
+      <p class="text-[var(--color-text-secondary)] mb-6">
+        Remplissez le formulaire ci-dessous ou écrivez-nous directement.
+        Nous vous répondrons dans les 24 heures.
+      </p>
+      <form class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-[var(--color-text-primary)] mb-1.5">Nom complet</label>
+          <input type="text" class="w-full bg-[var(--color-deep-blue)] border border-[var(--color-slate-light)] rounded-lg px-4 py-2.5 text-[var(--color-text-primary)] focus:border-[var(--color-electric-green)] focus:outline-none" placeholder="Votre nom" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-[var(--color-text-primary)] mb-1.5">Email</label>
+          <input type="email" class="w-full bg-[var(--color-deep-blue)] border border-[var(--color-slate-light)] rounded-lg px-4 py-2.5 text-[var(--color-text-primary)] focus:border-[var(--color-electric-green)] focus:outline-none" placeholder="vous@exemple.com" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-[var(--color-text-primary)] mb-1.5">Message</label>
+          <textarea rows={4} class="w-full bg-[var(--color-deep-blue)] border border-[var(--color-slate-light)] rounded-lg px-4 py-2.5 text-[var(--color-text-primary)] focus:border-[var(--color-electric-green)] focus:outline-none" placeholder="Votre message..."></textarea>
+        </div>
+        <button type="submit" class="volt-btn volt-btn-primary w-full">Envoyer le message</button>
+      </form>
+    </div>
+  </div>
+</PageLayout>

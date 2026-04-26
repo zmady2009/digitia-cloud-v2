@@ -1,0 +1,84 @@
+---
+// MobileMenu — Slide-in panel for mobile navigation
+export interface Props {
+  lang?: string;
+}
+
+const { lang = 'fr' } = Astro.props;
+
+const navLinks = [
+  { href: `/${lang}/services/qhse-ia`, label: lang === 'fr' ? 'Services' : 'Services' },
+  { href: `/${lang}/formation/cursus-ia`, label: lang === 'fr' ? 'Formation' : 'Training' },
+  { href: `/${lang}/a-propos`, label: lang === 'fr' ? 'À propos' : 'About' },
+  { href: `/${lang}/blog`, label: 'Blog' },
+  { href: `/${lang}/contact`, label: lang === 'fr' ? 'Contact' : 'Contact' },
+];
+---
+
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 hidden bg-[var(--color-deep-blue)]/95 backdrop-blur-xl pt-20 px-6"
+>
+  <nav class="flex flex-col gap-1">
+    {navLinks.map(link => (
+      <a
+        href={link.href}
+        class="text-lg font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-electric-green)] py-3 px-4 rounded-lg hover:bg-[rgba(255,255,255,0.04)] transition-all"
+      >
+        {link.label}
+      </a>
+    ))}
+
+    <div class="section-divider my-4"></div>
+
+    <a
+      href={lang === 'fr' ? '/en' : '/fr'}
+      class="text-sm font-medium text-[var(--color-text-muted)] hover:text-[var(--color-electric-green)] py-3 px-4 rounded-lg hover:bg-[rgba(255,255,255,0.04)] transition-all uppercase"
+    >
+      {lang === 'fr' ? '🇬🇧 English' : '🇫🇷 Français'}
+    </a>
+
+    <a
+      href={`/${lang}/contact`}
+      class="volt-btn volt-btn-primary mt-4 !w-full"
+    >
+      {lang === 'fr' ? 'Nous contacter' : 'Contact us'}
+    </a>
+  </nav>
+</div>
+
+<script>
+  function setupMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const toggle = document.getElementById('menu-toggle');
+    const icon = document.getElementById('menu-icon');
+
+    if (!menu || !toggle || !icon) return;
+
+    let open = false;
+    const openIcon = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />`;
+    const closeIcon = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />`;
+
+    toggle.addEventListener('click', () => {
+      open = !open;
+      menu.classList.toggle('hidden', !open);
+      menu.classList.toggle('flex', open);
+      icon.innerHTML = open ? closeIcon : openIcon;
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    // Close on link click
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        open = false;
+        menu.classList.add('hidden');
+        menu.classList.remove('flex');
+        icon.innerHTML = openIcon;
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupMobileMenu);
+  setupMobileMenu();
+</script>

@@ -1,0 +1,39 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import Card from '../../../components/ui/Card.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import Button from '../../../components/ui/Button.astro';
+---
+
+<PageLayout
+  title="Complete AI Curriculum"
+  description="From your first conversation with ChatGPT to building your own autonomous AI agent."
+  lang="en"
+>
+  <div class="max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-16">
+      {[
+        { level: 'l1', title: 'Discovery', desc: 'First steps with generative AI', hours: '6h', free: true },
+        { level: 'l2', title: 'Foundations', desc: 'Prompt engineering, creative tools', hours: '6h', free: true },
+        { level: 'l3', title: 'AI Practitioner', desc: 'Advanced ecosystems, workflows', hours: '25h', free: false },
+        { level: 'l4', title: 'AI Architect', desc: 'n8n, agents, local AI, RAG', hours: '35h', free: false },
+      ].map(n => (
+        <Card>
+          <div class="flex items-center gap-2 mb-3">
+            <Badge level={n.level as 'l1'|'l2'|'l3'|'l4'}>Level {n.level === 'l1' ? '1' : n.level === 'l2' ? '2' : n.level === 'l3' ? '3' : '4'}</Badge>
+            <span class="text-xs text-[var(--color-text-muted)]">{n.free ? 'Free' : 'Paid'}</span>
+          </div>
+          <h3 class="text-[var(--color-text-primary)] mb-1">{n.title}</h3>
+          <p class="text-sm text-[var(--color-text-secondary)] mb-2">{n.desc}</p>
+          <span class="text-xs font-mono text-[var(--color-electric-green)]">{n.hours}</span>
+        </Card>
+      ))}
+    </div>
+
+    <div class="text-center">
+      <Button variant="primary" size="lg" href="https://openacademie.com/courses/ai-curriculum">
+        Start free on OpenAcademie
+      </Button>
+    </div>
+  </div>
+</PageLayout>

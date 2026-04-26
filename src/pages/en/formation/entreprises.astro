@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import Card from '../../../components/ui/Card.astro';
+---
+
+<PageLayout
+  title="Corporate Training"
+  description="Train your teams in AI with workshops tailored to your industry."
+  lang="en"
+>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">Discovery Workshop (1 day)</h3>
+      <p class="text-[var(--color-text-secondary)]">Introduce your teams to generative AI fundamentals with practical business cases.</p>
+    </Card>
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">Custom Program</h3>
+      <p class="text-[var(--color-text-secondary)]">Program adapted to your needs: QHSE, HR, finance, communication.</p>
+    </Card>
+    <Card>
+      <h3 class="text-[var(--color-text-primary)] mb-2">Continuous Coaching</h3>
+      <p class="text-[var(--color-text-secondary)]">Post-training follow-up and support in AI tool adoption.</p>
+    </Card>
+  </div>
+</PageLayout>
