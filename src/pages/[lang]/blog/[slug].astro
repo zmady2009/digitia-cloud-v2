@@ -19,7 +19,7 @@ if (!post || !post.frontmatter) {
   return new Response(null, { status: 404 });
 }
 
-const { title, description, date, author, category } = post.frontmatter;
+const { title, description, date, author, category, image } = post.frontmatter;
 const Content = post.default;
 
 const rawText = post.rawContent?.() || '';
@@ -35,6 +35,7 @@ const readingTime = `${Math.max(1, Math.ceil(words / 200))} min de lecture`;
   category={category}
   lang={lang}
   readingTime={readingTime}
+  image={image}
 >
   <Content />
 </BlogPostLayout>

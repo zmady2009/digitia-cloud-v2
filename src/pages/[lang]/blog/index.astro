@@ -14,7 +14,7 @@ const { lang } = Astro.params;
 const isFr = lang === 'fr';
 
 // Load all MDX articles
-const allPosts = Object.values(import.meta.glob('../../content/pages/fr/blog/*.mdx', { eager: true })) as any[];
+const allPosts = Object.values(import.meta.glob('../../../content/pages/fr/blog/*.mdx', { eager: true })) as any[];
 
 const posts = allPosts
   .filter(p => p.frontmatter?.lang === lang)
@@ -48,6 +48,11 @@ const posts = allPosts
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {posts.map((post: any) => (
           <Card>
+            {post.frontmatter.image && (
+              <a href={`/${lang}/blog/${(post.file as string).split('/').pop()?.replace('.mdx', '')}`}>
+                <img src={post.frontmatter.image} alt={post.frontmatter.title} class="w-full h-40 object-cover rounded-lg mb-4" loading="lazy" />
+              </a>
+            )}
             <div class="flex items-center gap-2 mb-3">
               {post.frontmatter.category && (
                 <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[rgba(127,177,71,0.15)] text-[var(--color-electric-green)]">
@@ -56,7 +61,7 @@ const posts = allPosts
               )}
             </div>
             <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mb-2 leading-snug">
-              <a href={`/${lang}/blog/${(post.file as string).split('/').pop()?.replace('.mdx', '')}`} class="no-underline hover:text-[var(--color-electric-green)] transition-colors">
+              <a href={`/${lang}/blog/${(post.file as string).split('/').pop()?.replace('.mdx', '')}`} class="no-underline text-[var(--color-electric-green)] hover:text-[var(--color-digitia-blue)] transition-colors">
                 {post.frontmatter.title}
               </a>
             </h3>

@@ -68,7 +68,6 @@
     padding: 0;
   }
 
-  /* Typography defaults */
   h1, h2, h3, h4, h5, h6 {
     color: var(--color-text-primary);
     font-family: var(--font-sans);
@@ -107,7 +106,7 @@
   }
 }
 
-/* ── Utility Layer ─────────────────────────────────── */
+/* ── Custom Utilities ─────────────────────────────── */
 @utility volt-card {
   background: var(--color-slate);
   border-radius: var(--radius-lg);
@@ -147,20 +146,10 @@
   color: var(--color-deep-blue);
 }
 
-@utility volt-btn-primary:hover {
-  background: #6A9A3A;
-  box-shadow: var(--shadow-glow-green);
-}
-
 @utility volt-btn-ghost {
   background: rgba(255, 255, 255, 0.04);
   color: var(--color-text-primary);
   border: 1px solid rgba(51, 65, 85, 0.8);
-}
-
-@utility volt-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(127, 177, 71, 0.3);
 }
 
 /* ── Section Layout ────────────────────────────────── */
@@ -182,11 +171,21 @@
   margin: 0;
 }
 
-/* ── Volt Cards ────────────────────────────────────── */
+/* ── Component Styles ──────────────────────────────── */
 .volt-card:hover {
   background: var(--color-slate-elevated);
   border-color: rgba(127, 177, 71, 0.3);
   transform: translateY(-2px);
+}
+
+.volt-btn-primary:hover {
+  background: #6A9A3A;
+  box-shadow: var(--shadow-glow-green);
+}
+
+.volt-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(127, 177, 71, 0.3);
 }
 
 /* ── Focus Ring ────────────────────────────────────── */

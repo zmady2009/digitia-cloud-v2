@@ -10,6 +10,7 @@ export interface Props {
   category?: string;
   lang?: string;
   readingTime?: string;
+  image?: string;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   category,
   lang = 'fr',
   readingTime,
+  image,
 } = Astro.props;
 ---
 
@@ -27,7 +29,7 @@ const {
   <article class="section pt-32 pb-16">
     <div class="max-w-3xl mx-auto">
       <!-- Header -->
-      <header class="mb-12">
+      <header class="mb-8">
         <div class="flex items-center gap-3 mb-4 flex-wrap">
           {category && (
             <span class="px-3 py-1 rounded-full text-xs font-medium bg-[rgba(127,177,71,0.15)] text-[var(--color-electric-green)]">
@@ -42,18 +44,31 @@ const {
           {title}
         </h1>
         <p class="text-lg text-[var(--color-text-secondary)]">{description}</p>
-        <div class="flex items-center gap-2 mt-6 text-sm text-[var(--color-text-muted)]">
+        <div class="flex items-center gap-2 mt-4 text-sm text-[var(--color-text-muted)]">
           <span>{author}</span>
           <span>·</span>
           <time datetime={date}>{date}</time>
         </div>
       </header>
 
+      <!-- Featured image — WordPress-style, inside the content flow -->
+      {image && (
+        <figure class="mb-10 -mx-4 md:-mx-8 lg:-mx-16">
+          <img
+            src={image}
+            alt={title}
+            class="w-full rounded-xl"
+            loading="lazy"
+            style="max-height: 400px; object-fit: cover;"
+          />
+        </figure>
+      )}
+
       <!-- Content -->
       <div class="prose prose-invert prose-lg max-w-none
         prose-headings:text-[var(--color-text-primary)]
         prose-p:text-[var(--color-text-secondary)]
-        prose-a:text-[var(--color-electric-green)]
+        prose-a:text-[var(--color-electric-green)] prose-a:hover:text-[var(--color-digitia-blue)]
         prose-strong:text-[var(--color-text-primary)]
         prose-code:text-[var(--color-electric-green)]
         prose-pre:bg-[var(--color-slate)]
@@ -69,7 +84,7 @@ const {
       <!-- Footer -->
       <footer class="mt-16 pt-8 section-divider">
         <div class="flex items-center justify-between flex-wrap gap-4">
-          <a href={`/${lang}/blog`} class="text-sm text-[var(--color-digitia-blue)] hover:text-[var(--color-electric-green)] transition-colors">
+          <a href={`/${lang}/blog`} class="text-sm text-[var(--color-electric-green)] hover:text-[var(--color-digitia-blue)] transition-colors">
             ← {lang === 'fr' ? 'Retour au blog' : 'Back to blog'}
           </a>
           <span class="text-xs text-[var(--color-text-muted)]">

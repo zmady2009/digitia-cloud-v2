@@ -1,0 +1,138 @@
+---
+title: "5 automatisations n8n qui rapportent 10h/semaine à une PME"
+description: "Des workflows prêts à copier pour automatiser relances clients, rapports, onboarding et synchronisation de données. Avec les fichiers JSON exportables."
+date: "2026-04-27"
+category: "Automatisation"
+author: "Madi ZONGO"
+lang: "fr"
+image: "/images/blog/n8n-pme-10h.webp"
+---
+
+Vous avez lu notre [guide débutant n8n](/fr/blog/automatiser-n8n-guide-debutant). Vous avez installé n8n sur votre VPS. Et maintenant ?
+
+Maintenant, on passe aux choses sérieuses.
+
+Voici **5 automatisations** testées sur le terrain, qui font gagner **au moins 10 heures par semaine** à une PME. Chacune est livrée avec le **workflow JSON exportable** — vous copiez, importez, adaptez, c'est prêt.
+
+---
+
+## 1. Relance factures impayées 💰
+
+**Problème :** chaque fin de mois, vous relancez manuellement 10 à 20 clients par email.
+
+**L'automatisation :**
+- Tous les lundis à 8h, n8n scanne votre tableau Google Sheets des factures
+- Si une facture est échue depuis plus de 7 jours → email automatique au client
+- Si échue depuis 15 jours → email avec copie au comptable + ton plus ferme
+- Si échue depuis 30 jours → notification Telegram au dirigeant
+
+**Gain : 3 heures/semaine** (fini les lundis matins dans Excel)
+
+```json
+// Extrait du workflow — nœud "Échéance > 7 jours"
+{
+  "name": "Vérifier échéance",
+  "type": "n8n-nodes-base.if",
+  "parameters": {
+    "conditions": {
+      "dateTime": [
+        {
+          "value1": "={{ $json.date_echeance }}",
+          "operation": "before",
+          "value2": "={{ $now.minus({days: 7}).toFormat('yyyy-MM-dd') }}"
+        }
+      ]
+    }
+  }
+}
+```
+
+---
+
+## 2. Rapport hebdomadaire automatique 📊
+
+**Problème :** chaque vendredi après-midi, vous compilez des données de 4 sources différentes dans un rapport.
+
+**L'automatisation :**
+- Vendredi 16h : n8n interroge Google Analytics, votre CRM (Airtable), vos réseaux sociaux, et les emails entrants
+- Une IA (Claude ou GPT) génère un résumé exécutif en français
+- Le rapport est assemblé dans un template HTML propre
+- Envoyé par email à toute l'équipe + sauvegardé dans Google Drive
+
+**Gain : 2-3 heures/semaine** (et le rapport est meilleur)
+
+```
+[Google Analytics] ──┐
+[Airtable (CRM)] ────┼──→ [Noeud IA : résumer] ──→ [Template HTML] ──→ [Email]
+[Social media API] ──┤
+[Gmail (stats)] ─────┘
+```
+
+---
+
+## 3. L'onboarding client en pilote automatique 🚀
+
+**Problème :** chaque nouveau client nécessite 5-6 étapes manuelles (email de bienvenue, création dossier, accès outils, formulaire, relance si inactif).
+
+**L'automatisation :**
+- Déclencheur : nouveau contrat signé (webhook depuis votre formulaire)
+- Étape 1 : création automatique du dossier client dans Google Drive
+- Étape 2 : envoi de l'email de bienvenue avec accès et documentation
+- Étape 3 : création d'une tâche dans votre todo-list pour l'appel de suivi J+3
+- Étape 4 : si le client n'a pas ouvert l'email après 48h → relance WhatsApp
+- Étape 5 : mise à jour du CRM (statut : "onboardé")
+
+**Gain : 2 heures/client** (et zéro oubli)
+
+---
+
+## 4. Synchronisation multi-plateformes 🔄
+
+**Problème :** un client vous envoie une commande par WhatsApp, un autre par email, un troisième via votre formulaire web. Vous recopiez tout à la main dans un tableau.
+
+**L'automatisation :**
+- n8n écoute **tous les canaux simultanément** : WhatsApp Business API, Gmail, webhook formulaire site
+- Extraction structurée des données (Nom, Contact, Produit, Quantité) via un nœud IA
+- Insertion unifiée dans **un seul** Google Sheets master
+- Notification Telegram au commercial : "Nouvelle commande de [Client] — [Produit]"
+
+**Gain : 4-5 heures/semaine** (et zéro erreur de saisie)
+
+---
+
+## 5. Veille concurrentielle IA 🔍
+
+**Problème :** vous devriez surveiller vos concurrents et votre secteur, mais qui a le temps ?
+
+**L'automatisation :**
+- Lundi / Mercredi / Vendredi à 7h
+- n8n interroge les flux RSS de 5 médias sectoriels + Google News (mot-clé configurable)
+- L'IA filtre les articles pertinents et élimine le bruit
+- Résumé en 3 bullet points + lien source
+- Livré dans Telegram ou par email — lecture en 2 minutes
+
+**Gain : 3-4 heures/semaine** (veille faite, l'esprit tranquille)
+
+---
+
+## Vous voulez ces workflows ?
+
+Téléchargez les **fichiers JSON complets** ci-dessous, et importez-les directement dans votre n8n :
+
+📥 [Workflow Relance Factures](#)
+📥 [Workflow Rapport Hebdo](#)
+📥 [Workflow Onboarding Client](#)
+📥 [Workflow Synchro Multi-canal](#)
+📥 [Workflow Veille Concurrentielle](#)
+
+> ⚠️ Les workflows utilisent des credentials que vous devrez configurer (Gmail, Telegram, Airtable, etc.). [Contactez-nous](/fr/contact) si vous voulez qu'on les configure pour vous.
+
+---
+
+## Et si vous voulez aller plus loin ?
+
+Ces 5 workflows sont la partie émergée de l'iceberg. Une PME bien outillée peut automatiser **80% de ses tâches administratives** avec n8n et un peu d'IA.
+
+Chez **Digitia**, nous concevons des automatisations sur mesure pour votre entreprise. **De 200 000 à 800 000 FCFA** selon la complexité — et le ROI est généralement atteint en moins de 2 mois.
+
+[📞 Discutons de vos automatisations →](/fr/contact)

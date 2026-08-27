@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="630">
+      <stop offset="0%" stop-color="#0A1628"/>
+      <stop offset="100%" stop-color="#1A2D4A"/>
+    </linearGradient>
+    <linearGradient id="nodeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#133B8B"/>
+      <stop offset="100%" stop-color="#1E5AC4"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7FB147"/>
+      <stop offset="100%" stop-color="#9CCF5A"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5A623"/>
+      <stop offset="100%" stop-color="#FFC44D"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+
+  <!-- Grid pattern -->
+  <g opacity="0.06">
+    <line x1="0" y1="0" x2="1200" y2="0" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="0" y1="90" x2="1200" y2="90" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="0" y1="180" x2="1200" y2="180" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="0" y1="270" x2="1200" y2="270" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="0" y1="360" x2="1200" y2="360" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="0" y1="450" x2="1200" y2="450" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="0" y1="540" x2="1200" y2="540" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="150" y1="0" x2="150" y2="630" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="300" y1="0" x2="300" y2="630" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="450" y1="0" x2="450" y2="630" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="600" y1="0" x2="600" y2="630" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="750" y1="0" x2="750" y2="630" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="900" y1="0" x2="900" y2="630" stroke="#7FB147" stroke-width="0.5"/>
+    <line x1="1050" y1="0" x2="1050" y2="630" stroke="#7FB147" stroke-width="0.5"/>
+  </g>
+
+  <!-- n8n logo-style diamond -->
+  <g transform="translate(600,160)" filter="url(#glow)">
+    <rect x="-60" y="-60" width="120" height="120" rx="20" fill="none" stroke="#133B8B" stroke-width="2.5" transform="rotate(45)"/>
+    <rect x="-48" y="-48" width="96" height="96" rx="16" fill="url(#nodeGrad)" opacity="0.15" transform="rotate(45)"/>
+    <!-- Infinity symbol inside diamond -->
+    <path d="M-30,0 C-30,-18 -12,-24 0,-18 C12,-12 12,12 0,18 C-12,12 -12,-12 0,-18 C12,-24 30,-18 30,0" stroke="#F1F5F9" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  </g>
+
+  <!-- Connected nodes -->
+  <!-- Node 1: Email (top-left) -->
+  <g transform="translate(200,230)">
+    <circle cx="0" cy="0" r="32" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+    <rect x="-18" y="-12" width="36" height="24" rx="4" fill="none" stroke="url(#nodeGrad)" stroke-width="2"/>
+    <path d="M-18,-12 L0,2 L18,-12" stroke="url(#nodeGrad)" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Node 2: Clock (top-center) -->
+  <g transform="translate(600,230)">
+    <circle cx="0" cy="0" r="32" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="18" fill="none" stroke="url(#greenGrad)" stroke-width="2"/>
+    <line x1="0" y1="0" x2="0" y2="-11" stroke="url(#greenGrad)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="7" y2="-4" stroke="url(#greenGrad)" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="#7FB147"/>
+  </g>
+
+  <!-- Node 3: Database (top-right) -->
+  <g transform="translate(1000,230)">
+    <circle cx="0" cy="0" r="32" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+    <ellipse cx="0" cy="-8" rx="16" ry="5" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+    <line x1="-16" y1="-8" x2="-16" y2="12" stroke="url(#goldGrad)" stroke-width="2"/>
+    <line x1="16" y1="-8" x2="16" y2="12" stroke="url(#goldGrad)" stroke-width="2"/>
+    <ellipse cx="0" cy="12" rx="16" ry="5" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+  </g>
+
+  <!-- Connection lines (curved paths) -->
+  <g stroke="#334155" stroke-width="1.5" fill="none" opacity="0.7">
+    <!-- Email → Clock -->
+    <path d="M264,230 C350,230 450,230 564,230"/>
+    <!-- Clock → Database -->
+    <path d="M664,230 C750,230 850,230 964,230"/>
+    <!-- Email → Clock alt path (bounce) -->
+    <path d="M200,262 C280,310 400,310 600,262"/>
+  </g>
+
+  <!-- Data flow dots on connections -->
+  <g>
+    <circle cx="400" cy="230" r="3" fill="#7FB147" opacity="0.8">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="750" cy="230" r="3" fill="#F5A623" opacity="0.8">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Central workflow nodes (connected chain) -->
+  <g transform="translate(0,360)">
+    <!-- Node A: Trigger -->
+    <rect x="160" y="-22" width="120" height="44" rx="10" fill="none" stroke="url(#nodeGrad)" stroke-width="2"/>
+    <text x="220" y="6" text-anchor="middle" fill="#94A3B8" font-size="13" font-family="Inter,sans-serif">📧 Déclencheur</text>
+
+    <!-- Arrow -->
+    <line x1="284" y1="0" x2="320" y2="0" stroke="#334155" stroke-width="2"/>
+    <polygon points="320,-6 332,0 320,6" fill="#334155"/>
+
+    <!-- Node B: Process -->
+    <rect x="336" y="-22" width="120" height="44" rx="10" fill="none" stroke="url(#greenGrad)" stroke-width="2"/>
+    <text x="396" y="6" text-anchor="middle" fill="#94A3B8" font-size="13" font-family="Inter,sans-serif">⚙️ Traitement</text>
+
+    <!-- Arrow -->
+    <line x1="460" y1="0" x2="496" y2="0" stroke="#334155" stroke-width="2"/>
+    <polygon points="496,-6 508,0 496,6" fill="#334155"/>
+
+    <!-- Node C: Output -->
+    <rect x="512" y="-22" width="120" height="44" rx="10" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+    <text x="572" y="6" text-anchor="middle" fill="#94A3B8" font-size="13" font-family="Inter,sans-serif">📊 Résultat</text>
+
+    <!-- Node D: Schedule -->
+    <rect x="920" y="-22" width="130" height="44" rx="10" fill="url(#nodeGrad)" opacity="0.12"/>
+    <rect x="920" y="-22" width="130" height="44" rx="10" fill="none" stroke="#133B8B" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="985" y="6" text-anchor="middle" fill="#94A3B8" font-size="13" font-family="Inter,sans-serif">🕐 Automatique</text>
+
+    <!-- Arrow from Result to Schedule -->
+    <line x1="636" y1="0" x2="916" y2="0" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- Time savings badge -->
+  <g transform="translate(600,500)" filter="url(#softGlow)">
+    <rect x="-160" y="-28" width="320" height="56" rx="28" fill="#1E293B" stroke="#7FB147" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#7FB147" font-size="14" font-family="Inter,sans-serif" font-weight="600" letter-spacing="2">5 À 15 HEURES / SEMAINE</text>
+    <text x="0" y="18" text-anchor="middle" fill="#64748B" font-size="11" font-family="Inter,sans-serif">LIBÉRÉES PAR L'AUTOMATISATION</text>
+  </g>
+
+  <!-- Accent lines -->
+  <line x1="0" y1="570" x2="1200" y2="570" stroke="#133B8B" stroke-width="1" opacity="0.3"/>
+  <line x1="0" y1="571" x2="1200" y2="571" stroke="#7FB147" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- Digitia watermark -->
+  <text x="1160" y="610" text-anchor="end" fill="#334155" font-size="11" font-family="Inter,sans-serif" font-weight="600">DIGITIA</text>
+</svg>

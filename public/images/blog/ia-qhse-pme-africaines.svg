@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0" y1="0" x2="1200" y2="630">
+      <stop offset="0%" stop-color="#0A1628"/>
+      <stop offset="100%" stop-color="#152043"/>
+    </linearGradient>
+    <linearGradient id="hologramGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FB147"/>
+      <stop offset="50%" stop-color="#133B8B"/>
+      <stop offset="100%" stop-color="#7FB147"/>
+    </linearGradient>
+    <filter id="holoGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur" opacity="0.5"/><feMergeNode in="blur" opacity="0.2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow2">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGrad2)"/>
+
+  <!-- Abstract circuit/technology lines top-right -->
+  <g opacity="0.04" stroke="#7FB147" stroke-width="1">
+    <line x1="800" y1="0" x2="800" y2="200"/>
+    <line x1="900" y1="0" x2="900" y2="250"/>
+    <line x1="1000" y1="0" x2="1000" y2="180"/>
+    <line x1="1100" y1="0" x2="1100" y2="300"/>
+    <line x1="800" y1="60" x2="1100" y2="60"/>
+    <line x1="800" y1="130" x2="1000" y2="130"/>
+    <line x1="900" y1="200" x2="1100" y2="200"/>
+    <circle cx="800" cy="60" r="3"/>
+    <circle cx="900" cy="200" r="3"/>
+    <circle cx="1100" cy="300" r="3"/>
+  </g>
+
+  <!-- African continent silhouette (abstract) bottom-left -->
+  <g transform="translate(-100,300)" opacity="0.04" fill="#7FB147">
+    <path d="M350,150 C320,140 280,130 250,140 C220,150 200,180 190,220 C180,260 185,300 200,340 C215,380 240,400 270,410 C300,420 330,410 360,390 C390,370 410,340 420,310 C430,280 430,250 420,220 C410,190 390,170 370,160 C355,155 350,150 350,150Z"/>
+    <path d="M350,150 C340,155 330,160 320,170 C310,180 305,195 305,210 C305,225 310,240 320,250 C330,260 345,265 360,265 C375,265 390,260 400,250 C410,240 415,225 415,210 C415,195 410,180 400,170 C390,160 370,155 350,150Z"/>
+  </g>
+
+  <!-- Central figure: silhouette africaine avec casque -->
+  <g transform="translate(320,160)">
+    <!-- Body silhouette -->
+    <g fill="none" stroke="#F1F5F9" stroke-width="1" opacity="0.8">
+      <!-- Head -->
+      <ellipse cx="0" cy="0" rx="32" ry="36" opacity="0.15" fill="#F1F5F9"/>
+      <!-- Helmet outline -->
+      <path d="M-44,0 C-44,-40 -28,-55 0,-58 C28,-55 44,-40 44,0" stroke-width="2.5" stroke="#7FB147" fill="none" opacity="0.6"/>
+      <path d="M-30,-30 L-20,-28 M20,-30 L30,-28 M-25,-20 L25,-20" stroke-width="1.5" stroke="#7FB147" opacity="0.4"/>
+      <!-- Shoulders / torso -->
+      <path d="M-55,60 C-50,110 -30,150 0,155 C30,150 50,110 55,60" opacity="0.6"/>
+      <!-- Hi-vis vest stripes -->
+      <path d="M-50,95 L50,95" stroke-width="3" stroke="#F5A623" opacity="0.7"/>
+      <path d="M-48,115 L48,115" stroke-width="3" stroke="#F5A623" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- Holographic dashboard floating in front -->
+  <g transform="translate(720,180)" filter="url(#holoGlow)">
+    <!-- Dashboard frame -->
+    <rect x="-160" y="-80" width="320" height="290" rx="12" fill="#1E293B" fill-opacity="0.6" stroke="url(#hologramGrad)" stroke-width="1.5"/>
+
+    <!-- Title bar -->
+    <rect x="-160" y="-80" width="320" height="36" rx="12" fill="#0A1628" fill-opacity="0.8"/>
+    <rect x="-160" y="-44" width="320" height="0" fill="url(#hologramGrad)"/>
+    <text x="-140" y="-58" fill="#7FB147" font-size="11" font-family="JetBrains Mono,monospace" font-weight="500">📊 TABLEAU DE BORD QHSE</text>
+
+    <!-- Metric 1: Conformité -->
+    <g transform="translate(-110,-10)">
+      <text x="0" y="0" fill="#94A3B8" font-size="11" font-family="Inter,sans-serif">Conformité ISO 9001</text>
+      <!-- Gauge bar -->
+      <rect x="0" y="8" width="220" height="8" rx="4" fill="#1E293B"/>
+      <rect x="0" y="8" width="220" height="8" rx="4" fill="url(#hologramGrad)" opacity="0.15"/>
+      <rect x="0" y="8" width="198" height="8" rx="4" fill="#7FB147"/>
+      <text x="225" y="16" fill="#7FB147" font-size="12" font-family="Inter,sans-serif" font-weight="600">90%</text>
+    </g>
+
+    <!-- Metric 2: Risques détectés -->
+    <g transform="translate(-110,40)">
+      <text x="0" y="0" fill="#94A3B8" font-size="11" font-family="Inter,sans-serif">Risques traités</text>
+      <rect x="0" y="8" width="220" height="8" rx="4" fill="#1E293B"/>
+      <rect x="0" y="8" width="187" height="8" rx="4" fill="#7FB147"/>
+      <text x="225" y="16" fill="#7FB147" font-size="12" font-family="Inter,sans-serif" font-weight="600">85%</text>
+    </g>
+
+    <!-- Metric 3: Documentation -->
+    <g transform="translate(-110,70)">
+      <text x="0" y="0" fill="#94A3B8" font-size="11" font-family="Inter,sans-serif">Documentation à jour</text>
+      <rect x="0" y="8" width="220" height="8" rx="4" fill="#1E293B"/>
+      <rect x="0" y="8" width="154" height="8" rx="4" fill="#F5A623"/>
+      <text x="225" y="16" fill="#F5A623" font-size="12" font-family="Inter,sans-serif" font-weight="600">70%</text>
+    </g>
+
+    <!-- Divider -->
+    <line x1="-140" y1="95" x2="140" y2="95" stroke="#334155" stroke-width="0.5"/>
+
+    <!-- IA suggestions -->
+    <g transform="translate(-110,110)">
+      <text x="0" y="0" fill="#64748B" font-size="10" font-family="Inter,sans-serif">🤖 SUGGESTIONS IA</text>
+      <text x="0" y="20" fill="#94A3B8" font-size="10" font-family="Inter,sans-serif">▸ Mise à jour du manuel qualité (section 4.2)</text>
+      <text x="0" y="36" fill="#94A3B8" font-size="10" font-family="Inter,sans-serif">▸ 3 non-conformités probables détectées</text>
+      <text x="0" y="52" fill="#7FB147" font-size="10" font-family="Inter,sans-serif">▸ Audit fournisseur recommandé — AX-2026</text>
+    </g>
+  </g>
+
+  <!-- Connecting lines from figure to dashboard -->
+  <g opacity="0.2" stroke="#7FB147" stroke-width="0.8" stroke-dasharray="4 4">
+    <path d="M375,280 C450,300 500,330 560,310"/>
+    <path d="M375,250 C450,240 500,200 560,220"/>
+  </g>
+
+  <!-- Text overlay -->
+  <g transform="translate(600,540)" text-anchor="middle">
+    <text x="0" y="0" fill="#F1F5F9" font-size="28" font-family="Inter,sans-serif" font-weight="700" letter-spacing="-0.5">IA + QHSE</text>
+    <text x="0" y="28" fill="#94A3B8" font-size="16" font-family="Inter,sans-serif">Le duo gagnant pour les PME africaines</text>
+  </g>
+
+  <!-- Bottom accent bar -->
+  <rect x="0" y="570" width="1200" height="2" fill="url(#hologramGrad)" opacity="0.2"/>
+  <text x="1160" y="610" text-anchor="end" fill="#334155" font-size="11" font-family="Inter,sans-serif" font-weight="600">DIGITIA</text>
+</svg>

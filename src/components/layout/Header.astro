@@ -21,10 +21,20 @@ const navLinks = [
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-[var(--color-deep-blue)]/80 backdrop-blur-lg border-b border-[rgba(51,65,85,0.4)]">
   <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-    <!-- Logo -->
-    <a href={`/${lang}`} class="flex items-center gap-2.5 no-underline group">
-      <span class="text-xl font-bold text-[var(--color-text-primary)] tracking-tight">
-        Digitia<span class="text-[var(--color-electric-green)]">.</span>
+    <!-- Logo — Digitia Wave Mark -->
+    <a href={`/${lang}`} class="flex items-center gap-3 no-underline group" aria-label="Digitia — Accueil">
+      <!-- Marque SVG inline — s'adapte au thème -->
+      <svg class="h-8 w-auto" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="10" y="6" width="5.5" height="40" rx="2.75" fill="currentColor" class="text-[var(--color-text-primary)]"/>
+        <path d="M10 12 Q22 2 34 12 Q42 20 34 30 Q26 38 16 34"
+              stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none" class="text-[var(--color-text-primary)]"/>
+        <path d="M16 22 Q22 16 28 22"
+              stroke="var(--color-electric-green)" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <circle cx="34" cy="12" r="3" fill="var(--color-electric-green)"/>
+      </svg>
+      <!-- Wordmark -->
+      <span class="text-xl font-bold tracking-tight text-[var(--color-text-primary)]">
+        digit<span class="text-[var(--color-electric-green)]">i</span>a
       </span>
     </a>
 

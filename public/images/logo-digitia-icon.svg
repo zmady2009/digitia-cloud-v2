@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Icône seule — Fond sombre -->
+  <!-- Barre verticale du d -->
+  <rect x="6" y="6" width="6" height="52" rx="3" fill="#FFFFFF"/>
+  <!-- Courbe du d / vague -->
+  <path d="M6 14 Q20 2 34 14 Q44 24 34 36 Q24 46 12 42"
+        fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <!-- Accent vert -->
+  <path d="M16 26 Q23 18 30 26"
+        fill="none" stroke="#7FB147" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="34" cy="14" r="3.5" fill="#7FB147"/>
+</svg>
