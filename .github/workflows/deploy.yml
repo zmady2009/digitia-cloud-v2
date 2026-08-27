@@ -1,12 +1,21 @@
-name: Deploy to digitia.cloud
+name: Validate and deploy digitia.cloud
 
 on:
   push:
-    branches: [master, main]
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: digitia-cloud-production
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -21,12 +30,21 @@ jobs:
       - name: Build Astro
         run: npm run build
 
-      - name: Deploy to VPS
-        uses: easingthemes/ssh-deploy@v5.0.4
-        with:
-          SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
-          ARGS: "-avz --delete --exclude='wp-admin' --exclude='wp-includes' --exclude='wp-content' --exclude='wp-config.php' --exclude='wp-*.php' --exclude='xmlrpc.php' --exclude='n8n/' --exclude='rag/' --exclude='dev/' --exclude='traiter-contact.php' --exclude='error_log' --exclude='license.txt' --exclude='readme.html'"
-          SOURCE: "dist/"
-          REMOTE_HOST: ${{ secrets.VPS_HOST }}
-          REMOTE_USER: ${{ secrets.VPS_USER }}
-          TARGET: "/home/digitia/public_html"
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - name: Trigger Coolify deployment
+        env:
+          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          test -n "$COOLIFY_WEBHOOK"
+          test -n "$COOLIFY_TOKEN"
+          curl --fail-with-body --silent --show-error \
+            --request POST "$COOLIFY_WEBHOOK" \
+            --header "Authorization: Bearer $COOLIFY_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data '{"uuid":"e57id0d2s1fa8ogghba407zv","force":true}'

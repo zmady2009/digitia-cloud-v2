@@ -1,7 +1,7 @@
 ---
 import BaseHead from '../components/seo/BaseHead.astro';
 import PlausibleAnalytics from '../components/seo/PlausibleAnalytics.astro';
-import AnythingLLMWidget from '../components/seo/AnythingLLMWidget.astro';
+import SupportWidget from '../components/layout/SupportWidget.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 
@@ -30,6 +30,6 @@ const {
       <slot />
     </main>
     <Footer lang={lang} />
-    <AnythingLLMWidget />
+    <SupportWidget lang={lang} />
   </body>
 </html>
